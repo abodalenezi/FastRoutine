@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="https://cdn.discordapp.com/attachments/1525577238853062909/1528889224063881316/48e31af6-71cb-42aa-a2d9-56b2d8a93c2a.jpg?ex=6a5ff08c&amp;is=6a5e9f0c&amp;hm=6dbf982c6988a48e1652be739296e8afb53244c9d80068d6b385ea70a3dde069">
+  <link rel="apple-touch-icon" href="https://cdn.discordapp.com/attachments/1525577238853062909/1528889224063881316/48e31af6-71cb-42aa-a2d9-56b2d8a93c2a.jpg?ex=6a5ff08c&amp;is=6a5e9f0c&amp;hm=6dbf982c6988a48e1652be739296e8afb53244c9d80068d6b385ea70a3dde069">
+  <meta name="description" content="FastRoutine — روتينك اليومي، وزنك، هدفك، وصور تطورك في مساحة داكنة هادئة.">
+  <title>FastRoutine — روتينك يصير عادة</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080a0f;
+      --bg-2: #0d1017;
+      --panel: rgba(22, 26, 35, .72);
+      --panel-solid: #151a23;
+      --panel-soft: rgba(255,255,255,.045);
+      --line: rgba(226,232,240,.105);
+      --line-strong: rgba(226,232,240,.22);
+      --text: #f4f7fb;
+      --muted: #9ba5b3;
+      --dim: #687282;
+      --lime: #b8f56d;
+      --lime-strong: #79d640;
+      --cyan: #71d7e8;
+      --orange: #ffae6b;
+      --rose: #fa879d;
+      --blue: #8caeff;
+      --shadow: 0 28px 100px rgba(0,0,0,.42);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 92% -10%, rgba(116, 174, 73, .18), transparent 29rem),
+        radial-gradient(circle at -10% 82%, rgba(43, 130, 151, .14), transparent 28rem),
+        linear-gradient(145deg, #080a0f, #0a0e14 55%, #090b10);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .18;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .13;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.08), transparent 2px), radial-gradient(circle at 70% 20%, rgba(255,255,255,.05), transparent 2px);
+      background-size: 13px 13px, 19px 19px;
+      mix-blend-mode: soft-light;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .5; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgba(184,245,109,.4); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    ::selection { color: #091006; background: var(--lime); }
+    .shell { min-height: 100vh; position: relative; }
+    .orb { position: fixed; z-index: -1; width: 23rem; height: 23rem; border-radius: 50%; pointer-events: none; filter: blur(42px); opacity: .13; transition: transform 1.5s ease; }
+    .orb.a { top: 10%; right: -12rem; background: var(--lime); }
+    .orb.b { bottom: -12rem; left: -10rem; background: var(--cyan); }
+    .orb.c { top: 51%; left: 45%; width: 12rem; height: 12rem; background: var(--orange); opacity: .045; }
+    .topbar { width: min(1280px, calc(100% - 44px)); min-height: 83px; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: auto; border-bottom: 1px solid rgba(255,255,255,.075); direction: ltr; }
+    .wordmark { min-width: 0; display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; direction: ltr; }
+    .brand-badge { width: 48px; height: 48px; position: relative; display: grid; flex: 0 0 auto; place-items: center; padding: 3px; border: 1px solid rgba(184,245,109,.42); border-radius: 16px; background: linear-gradient(145deg, rgba(184,245,109,.28), rgba(113,215,232,.12)); box-shadow: 0 12px 30px rgba(0,0,0,.38), 0 0 25px rgba(184,245,109,.13); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .brand-badge::before { content: ""; position: absolute; inset: -5px; z-index: -1; border: 1px solid rgba(184,245,109,.1); border-radius: 20px; transform: rotate(-7deg); }
+    .brand-badge::after { content: ""; width: 8px; height: 8px; position: absolute; right: -3px; bottom: -3px; border: 2px solid #10141b; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px var(--lime); }
+    .brand-badge img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 12px; }
+    .wordmark:hover .brand-badge { transform: translateY(-2px) rotate(-2deg); border-color: rgba(184,245,109,.78); box-shadow: 0 15px 34px rgba(0,0,0,.42), 0 0 30px rgba(184,245,109,.22); }
+    .wordmark-copy { min-width: 0; display: block; }
+    .wordmark-name { display: block; margin: 0; color: transparent; background: linear-gradient(105deg, #ffffff 18%, #d8ffa0 62%, #71d7e8); -webkit-background-clip: text; background-clip: text; font-size: 20px; font-weight: 950; letter-spacing: -.06em; line-height: 1; }
+    .wordmark-sub { margin: 3px 0 0; color: var(--dim); font-size: 10px; }
+    .top-actions, .row, .actions { display: flex; align-items: center; gap: 9px; }
+    .top-actions { justify-content: flex-end; direction: rtl; }
+    .pill { min-height: 31px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border: 1px solid rgba(184,245,109,.18); border-radius: 999px; color: var(--lime); background: rgba(184,245,109,.055); font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 13px currentColor; }
+    .btn, .icon-btn, .nav-btn, .mini-btn, .toggle {
+      border: 1px solid transparent;
+      color: var(--text);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, filter .2s ease;
+    }
+    .btn { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 15px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 900; }
+    .btn:hover, .icon-btn:hover, .nav-btn:hover, .mini-btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #101706; background: linear-gradient(135deg, #d8ffa0, var(--lime) 55%, #8de85b); box-shadow: 0 12px 32px rgba(122,214,64,.16); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-soft, .btn-ghost { border-color: var(--line); background: rgba(255,255,255,.05); }
+    .btn-soft:hover, .btn-ghost:hover, .icon-btn:hover { border-color: var(--line-strong); background: rgba(255,255,255,.095); }
+    .btn-danger { color: #ffc7d1; border-color: rgba(250,135,157,.25); background: rgba(250,135,157,.08); }
+    .icon-btn { width: 42px; height: 42px; display: inline-grid; place-items: center; padding: 0; border-color: var(--line); border-radius: var(--radius-sm); background: rgba(255,255,255,.045); color: var(--muted); font-size: 17px; }
+    .layout { width: min(1280px, calc(100% - 44px)); display: grid; grid-template-columns: 218px minmax(0,1fr); gap: 28px; margin: auto; padding: 28px 0 70px; }
+    .sidebar { min-width: 0; }
+    .sidebar-inner { position: sticky; top: 22px; display: grid; gap: 18px; }
+    .glass, .profile-card, .side-card, .metric, .goal-card, .routine-card, .photo-card, .chart-card, .check-card, .settings-card, .modal-card {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(25,30,40,.78), rgba(12,15,22,.78));
+      box-shadow: 0 18px 55px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.035);
+      backdrop-filter: blur(22px);
+    }
+    .profile-card { padding: 17px; border-radius: var(--radius-lg); }
+    .profile-head { display: flex; align-items: center; gap: 11px; }
+    .avatar { width: 43px; height: 43px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 14px; color: #0d1707; background: linear-gradient(135deg, var(--lime), var(--cyan)); font-size: 17px; font-weight: 950; }
+    .profile-name { margin: 0 0 4px; font-size: 12px; font-weight: 900; }
+    .profile-sub { margin: 0; color: var(--dim); font-size: 9px; }
+    .profile-bar { height: 5px; overflow: hidden; margin-top: 18px; border-radius: 99px; background: rgba(255,255,255,.08); }
+    .profile-bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--lime), var(--cyan)); transition: width .5s ease; }
+    .profile-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--dim); font-size: 9px; }
+    .profile-foot strong { color: var(--lime); }
+    .side-label { margin: 0 8px 8px; color: var(--dim); font-size: 10px; font-weight: 900; letter-spacing: .12em; }
+    .nav-list { display: grid; gap: 5px; }
+    .nav-btn { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 13px; color: var(--muted); background: transparent; text-align: start; font-size: 11px; font-weight: 850; }
+    .nav-btn.active { color: var(--text); border-color: rgba(184,245,109,.23); background: linear-gradient(90deg, rgba(184,245,109,.14), rgba(184,245,109,.025)); }
+    .nav-symbol { width: 22px; color: var(--lime); font-size: 16px; text-align: center; }
+    .nav-badge { min-width: 21px; margin-inline-start: auto; padding: 3px 6px; border-radius: 7px; color: var(--cyan); background: rgba(113,215,232,.09); font-size: 9px; text-align: center; }
+    .side-card { padding: 17px; border-radius: var(--radius-lg); }
+    .side-card h3 { margin: 0 0 8px; font-size: 12px; }
+    .side-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.9; }
+    .shortcut-list { display: grid; gap: 8px; margin-top: 14px; }
+    .shortcut { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--dim); font-size: 9px; }
+    kbd { min-width: 24px; padding: 3px 6px; border: 1px solid var(--line); border-bottom-color: var(--line-strong); border-radius: 6px; color: var(--muted); background: rgba(255,255,255,.055); font-size: 9px; text-align: center; }
+    .content { min-width: 0; }
+    .view { display: none; animation: enter .35s ease both; }
+    .view.active { display: block; }
+    .hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(270px,.72fr); align-items: end; gap: 25px; margin-bottom: 27px; }
+    .eyebrow { margin: 0 0 10px; color: var(--lime); font-size: 10px; font-weight: 900; letter-spacing: .14em; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin-bottom: 13px; font-size: clamp(34px,5vw,64px); line-height: 1.06; letter-spacing: -.075em; }
+    h2 { margin-bottom: 7px; font-size: 25px; line-height: 1.15; letter-spacing: -.055em; }
+    h3 { font-size: 14px; letter-spacing: -.03em; }
+    .gradient { color: transparent; background: linear-gradient(105deg, #fff 10%, #d8ffa0 52%, #71d7e8); -webkit-background-clip: text; background-clip: text; }
+    .hero-copy { max-width: 650px; margin: 0; color: var(--muted); font-size: 13px; line-height: 2; }
+    .quick-add { display: flex; align-items: center; gap: 7px; padding: 7px; border: 1px solid var(--line-strong); border-radius: 17px; background: rgba(255,255,255,.045); box-shadow: 0 14px 36px rgba(0,0,0,.12); }
+    .quick-add input { min-width: 0; min-height: 43px; flex: 1; padding: 0 10px; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 11px; }
+    .quick-add input::placeholder { color: var(--dim); }
+    .quick-add button { min-height: 43px; padding: 0 12px; border: 0; border-radius: 11px; color: #101706; background: var(--lime); font-size: 11px; font-weight: 950; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 11px; margin-bottom: 24px; }
+    .metric { min-height: 118px; padding: 16px; border-radius: var(--radius-md); }
+    .metric-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .metric-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; color: var(--lime); background: rgba(184,245,109,.1); font-size: 15px; }
+    .metric:nth-child(2) .metric-icon { color: var(--cyan); background: rgba(113,215,232,.09); }
+    .metric:nth-child(3) .metric-icon { color: var(--orange); background: rgba(255,174,107,.09); }
+    .metric:nth-child(4) .metric-icon { color: var(--blue); background: rgba(140,174,255,.09); }
+    .metric-label { margin: 2px 0 9px; color: var(--muted); font-size: 10px; }
+    .metric-value { margin: 0; font-size: 26px; line-height: 1; letter-spacing: -.07em; }
+    .metric-hint { display: block; margin-top: 9px; color: var(--dim); font-size: 9px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
+    .section-head h2 { margin: 0; font-size: 19px; }
+    .section-head p { margin: 4px 0 0; color: var(--dim); font-size: 10px; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(300px,.9fr); gap: 16px; align-items: start; }
+    .goal-card { padding: 21px; border-radius: var(--radius-lg); overflow: hidden; position: relative; }
+    .goal-card::after { content: ""; position: absolute; width: 250px; height: 250px; top: -145px; left: -95px; border: 1px solid rgba(184,245,109,.12); border-radius: 50%; box-shadow: 0 0 0 24px rgba(184,245,109,.025), 0 0 0 54px rgba(184,245,109,.018); pointer-events: none; }
+    .goal-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
+    .goal-kicker { margin: 0 0 6px; color: var(--dim); font-size: 9px; }
+    .goal-title { margin: 0; font-size: 20px; }
+    .goal-chip { padding: 6px 8px; border-radius: 8px; color: var(--lime); background: rgba(184,245,109,.09); font-size: 9px; white-space: nowrap; }
+    .weight-visual { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 28px 0 17px; }
+    .weight-big { margin: 0; font-size: 48px; line-height: .9; letter-spacing: -.09em; }
+    .weight-big small { margin-inline-start: 4px; color: var(--muted); font-size: 14px; letter-spacing: 0; }
+    .weight-side { color: var(--muted); font-size: 10px; line-height: 1.9; text-align: start; }
+    .weight-side strong { display: block; color: var(--text); font-size: 15px; }
+    .progress-track { position: relative; z-index: 1; height: 10px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.09); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--lime-strong), var(--lime), var(--cyan)); box-shadow: 0 0 18px rgba(184,245,109,.25); transition: width .6s ease; }
+    .goal-foot { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 10px; margin-top: 9px; color: var(--dim); font-size: 9px; }
+    .goal-foot strong { color: var(--lime); }
+    .goal-actions { position: relative; z-index: 1; display: flex; gap: 8px; margin-top: 20px; }
+    .goal-actions .btn { flex: 1; }
+    .routine-card { padding: 21px; border-radius: var(--radius-lg); }
+    .routine-list { display: grid; gap: 8px; margin-top: 16px; }
+    .routine-item { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: 10px; min-height: 57px; padding: 9px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.028); transition: .2s ease; }
+    .routine-item:hover { border-color: var(--line-strong); background: rgba(255,255,255,.05); }
+    .check { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 10px; color: transparent; background: rgba(255,255,255,.035); font-size: 15px; transition: .2s ease; }
+    .check.done { color: #091305; border-color: transparent; background: var(--lime); }
+    .routine-name { margin: 0 0 3px; font-size: 11px; font-weight: 900; }
+    .routine-time { color: var(--dim); font-size: 9px; }
+    .routine-item.done .routine-name { color: var(--muted); text-decoration: line-through; }
+    .mini-btn { min-width: 30px; min-height: 30px; padding: 0 8px; border-color: transparent; border-radius: 8px; color: var(--dim); background: transparent; font-size: 13px; }
+    .mini-btn:hover { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.07); }
+    .routine-empty { padding: 24px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--dim); font-size: 10px; line-height: 1.8; text-align: center; }
+    .lower-grid { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(280px,.88fr); gap: 16px; margin-top: 16px; }
+    .chart-card, .check-card { padding: 21px; border-radius: var(--radius-lg); }
+    .chart-wrap { height: 210px; margin-top: 17px; position: relative; border: 1px solid rgba(255,255,255,.055); border-radius: 15px; overflow: hidden; background: linear-gradient(to bottom, rgba(184,245,109,.035), transparent 60%), rgba(0,0,0,.12); }
+    .chart-grid { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(4,1fr); pointer-events: none; }
+    .chart-grid i { border-top: 1px dashed rgba(255,255,255,.07); }
+    #weightChart { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
+    .chart-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 10px; text-align: center; }
+    .chart-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; color: var(--dim); font-size: 9px; }
+    .chart-foot strong { color: var(--cyan); }
+    .check-card .section-head { margin-bottom: 17px; }
+    .check-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--muted); font-size: 10px; }
+    .check-progress-bar { height: 6px; flex: 1; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.08); }
+    .check-progress-bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--cyan); transition: width .3s ease; }
+    .check-list { display: grid; gap: 8px; }
+    .check-row { display: flex; align-items: center; gap: 10px; min-height: 45px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); background: rgba(255,255,255,.025); font-size: 10px; }
+    .check-row input { width: 17px; height: 17px; accent-color: var(--lime); }
+    .check-row.done { color: var(--dim); }
+    .check-row.done span { text-decoration: line-through; }
+    .view-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .view-head h1, .view-head h2 { margin-bottom: 8px; font-size: 30px; }
+    .view-head p:last-child { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .routine-layout { display: grid; grid-template-columns: minmax(0,1fr) 310px; gap: 16px; align-items: start; }
+    .full-card { padding: 21px; border-radius: var(--radius-lg); }
+    .routine-day { display: flex; align-items: center; gap: 8px; margin: 21px 0 11px; color: var(--lime); font-size: 11px; font-weight: 900; }
+    .routine-day::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    .routine-big-list { display: grid; gap: 9px; }
+    .routine-big { display: grid; grid-template-columns: 50px minmax(0,1fr) auto; align-items: center; gap: 13px; padding: 13px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.028); }
+    .routine-time-box { padding: 8px 5px; border-radius: 10px; color: var(--cyan); background: rgba(113,215,232,.08); font-family: ui-monospace, monospace; font-size: 10px; text-align: center; }
+    .routine-big h3 { margin: 0 0 5px; font-size: 12px; }
+    .routine-big p { margin: 0; color: var(--dim); font-size: 9px; line-height: 1.7; }
+    .routine-big .actions { justify-content: flex-end; }
+    .habit-card { padding: 20px; border-radius: var(--radius-lg); }
+    .habit-card h2 { font-size: 18px; }
+    .habit-card > p { color: var(--muted); font-size: 10px; line-height: 1.8; }
+    .habit-stat { display: flex; align-items: end; justify-content: space-between; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .habit-stat:last-child { border-bottom: 0; }
+    .habit-stat span { color: var(--dim); font-size: 10px; }
+    .habit-stat strong { color: var(--lime); font-size: 21px; }
+    .history-list { display: grid; gap: 9px; }
+    .history-item { display: grid; grid-template-columns: 9px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.026); }
+    .history-bar { width: 9px; height: 37px; border-radius: 5px; background: linear-gradient(var(--lime), var(--cyan)); }
+    .history-item strong { display: block; margin-bottom: 4px; font-size: 11px; }
+    .history-item span { color: var(--dim); font-size: 9px; }
+    .history-weight { color: var(--lime); font-family: ui-monospace, monospace; font-size: 13px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+    .photo-card { min-height: 265px; overflow: hidden; border-radius: var(--radius-lg); }
+    .photo-frame { height: 190px; display: grid; place-items: center; overflow: hidden; position: relative; background: radial-gradient(circle at 50% 10%, rgba(184,245,109,.11), transparent 50%), #10151c; }
+    .photo-frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .photo-placeholder { padding: 20px; color: var(--dim); font-size: 10px; line-height: 1.8; text-align: center; }
+    .photo-placeholder b { display: block; margin-bottom: 8px; color: var(--lime); font-size: 25px; }
+    .photo-info { padding: 14px; }
+    .photo-info h3 { margin: 0 0 5px; font-size: 12px; }
+    .photo-info p { margin: 0; color: var(--dim); font-size: 9px; line-height: 1.7; }
+    .photo-actions { display: flex; gap: 6px; margin-top: 10px; }
+    .photo-actions .btn { min-height: 34px; flex: 1; padding: 0 8px; font-size: 9px; }
+    .photo-timeline { display: grid; gap: 10px; margin-top: 17px; }
+    .timeline-photo { display: grid; grid-template-columns: 80px minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.026); }
+    .timeline-photo img { width: 80px; height: 65px; object-fit: cover; border-radius: 9px; }
+    .timeline-photo h3 { margin: 0 0 4px; font-size: 11px; }
+    .timeline-photo p { margin: 0; color: var(--dim); font-size: 9px; }
+    .timeline-photo strong { color: var(--lime); font-family: ui-monospace, monospace; font-size: 11px; white-space: nowrap; }
+    .settings-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .settings-card { padding: 21px; border-radius: var(--radius-lg); }
+    .settings-card h2 { font-size: 18px; }
+    .settings-card > p { color: var(--dim); font-size: 10px; line-height: 1.8; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .setting-row:last-child { border-bottom: 0; }
+    .setting-copy strong { display: block; margin-bottom: 4px; font-size: 11px; }
+    .setting-copy span { color: var(--dim); font-size: 9px; line-height: 1.6; }
+    .field { width: 100%; min-height: 44px; padding: 0 11px; border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: rgba(0,0,0,.19); font-size: 11px; }
+    .setting-row .field { max-width: 150px; }
+    .toggle { width: 44px; height: 25px; position: relative; flex: 0 0 auto; border: 0; border-radius: 99px; background: rgba(255,255,255,.12); }
+    .toggle::after { content: ""; position: absolute; top: 4px; right: 22px; width: 17px; height: 17px; border-radius: 50%; background: var(--muted); transition: .2s ease; }
+    .toggle.on { background: rgba(184,245,109,.4); }
+    .toggle.on::after { right: 5px; background: #fff; box-shadow: 0 0 12px var(--lime); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 18px; background: rgba(3,5,8,.78); backdrop-filter: blur(16px); animation: fade .2s ease both; }
+    .modal-card { width: min(100%, 570px); max-height: min(820px, calc(100vh - 36px)); overflow: auto; position: relative; padding: 26px; border-radius: var(--radius-xl); background: linear-gradient(145deg, rgba(30,37,47,.97), rgba(10,13,19,.98)); box-shadow: var(--shadow); animation: rise .25s ease both; }
+    .modal-card.wide { width: min(100%, 760px); }
+    .modal-close { width: 36px; height: 36px; position: absolute; top: 15px; left: 15px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); background: rgba(255,255,255,.05); font-size: 18px; }
+    [dir="rtl"] .modal-close { right: 15px; left: auto; }
+    .modal-card h2 { margin: 0 0 7px; font-size: 23px; }
+    .modal-subtitle { margin: 0 0 22px; color: var(--muted); font-size: 11px; line-height: 1.9; }
+    .form-grid { display: grid; gap: 14px; }
+    .form-field label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 10px; font-weight: 850; }
+    .form-field input, .form-field textarea, .form-field select { width: 100%; min-height: 45px; padding: 0 11px; border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: rgba(0,0,0,.2); font-size: 11px; }
+    .form-field textarea { min-height: 92px; padding-top: 11px; resize: vertical; line-height: 1.8; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: var(--dim); }
+    .form-two { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .photo-drop { min-height: 155px; display: grid; place-items: center; overflow: hidden; position: relative; border: 1px dashed rgba(184,245,109,.35); border-radius: 15px; color: var(--muted); background: rgba(184,245,109,.035); text-align: center; }
+    .photo-drop img { width: 100%; height: 155px; display: block; object-fit: cover; }
+    .photo-drop-content { padding: 18px; }
+    .photo-drop-content b { display: block; margin-bottom: 7px; color: var(--lime); font-size: 27px; }
+    .photo-drop-content span { display: block; margin-bottom: 10px; font-size: 10px; }
+    .photo-drop-content small { color: var(--dim); font-size: 9px; }
+    .photo-file { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 23px; }
+    .onboard { width: min(100%, 640px); }
+    .onboard-header { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 19px; }
+    .onboard-mark { width: 42px; height: 42px; display: grid; flex: 0 0 auto; place-items: center; padding: 3px; border: 1px solid rgba(184,245,109,.38); border-radius: 13px; background: linear-gradient(135deg,rgba(184,245,109,.35),rgba(113,215,232,.2)); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+    .onboard-mark img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 10px; }
+    .onboard-header h2 { margin: 0 0 6px; }
+    .onboard-header p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .weight-input-wrap { position: relative; }
+    .weight-unit { position: absolute; top: 13px; left: 12px; color: var(--dim); font-size: 10px; pointer-events: none; }
+    [dir="rtl"] .weight-unit { right: auto; left: 12px; }
+    .goal-choice { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
+    .choice { min-height: 48px; padding: 0 10px; border: 1px solid var(--line); border-radius: 11px; color: var(--muted); background: rgba(255,255,255,.03); font-size: 10px; font-weight: 800; }
+    .choice.active { color: var(--lime); border-color: rgba(184,245,109,.38); background: rgba(184,245,109,.1); }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 100; max-width: min(390px, calc(100% - 44px)); padding: 14px 17px; border: 1px solid rgba(184,245,109,.26); border-radius: 14px; color: #e6ffd0; background: rgba(24,49,24,.96); box-shadow: 0 17px 40px rgba(0,0,0,.3); font-size: 11px; opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .tools-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 16px; align-items: start; }
+    .tool-card { padding: 21px; border-radius: var(--radius-lg); }
+    .challenge-card { position: relative; overflow: hidden; }
+    .challenge-card::after { content: ""; width: 210px; height: 210px; position: absolute; top: -105px; left: -55px; border: 1px solid rgba(184,245,109,.13); border-radius: 50%; box-shadow: 0 0 0 22px rgba(184,245,109,.025), 0 0 0 48px rgba(184,245,109,.015); pointer-events: none; }
+    .challenge-top, .tool-card-head { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .tool-card h2 { margin: 0 0 7px; font-size: 19px; }
+    .tool-card p { color: var(--muted); font-size: 10px; line-height: 1.85; }
+    .tool-kicker { margin: 0 0 6px !important; color: var(--lime) !important; font-size: 9px !important; font-weight: 900; }
+    .challenge-progress { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 24px 0 12px; }
+    .challenge-progress strong { color: var(--lime); font-size: 35px; line-height: 1; letter-spacing: -.08em; }
+    .challenge-progress span { color: var(--dim); font-size: 10px; text-align: start; }
+    .challenge-progress span b { display: block; margin-bottom: 4px; color: var(--text); font-size: 14px; }
+    .challenge-card .progress-track { position: relative; z-index: 1; }
+    .challenge-actions { position: relative; z-index: 1; display: flex; gap: 8px; margin-top: 17px; }
+    .challenge-actions .btn { flex: 1; }
+    .fitness-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 16px; }
+    .fitness-stat { padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.028); }
+    .fitness-stat span { display: block; margin-bottom: 7px; color: var(--dim); font-size: 9px; }
+    .fitness-stat strong { color: var(--cyan); font-size: 18px; letter-spacing: -.04em; }
+    .fitness-note { min-height: 32px; margin: 13px 0 0 !important; color: var(--dim) !important; font-size: 9px !important; }
+    .achievement-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 15px; }
+    .achievement { min-height: 92px; display: grid; place-items: center; padding: 10px 6px; border: 1px solid var(--line); border-radius: 14px; color: var(--dim); background: rgba(255,255,255,.025); text-align: center; opacity: .55; transition: .2s ease; }
+    .achievement.unlocked { color: var(--text); border-color: rgba(184,245,109,.3); background: linear-gradient(145deg, rgba(184,245,109,.14), rgba(113,215,232,.045)); opacity: 1; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+    .achievement-icon { display: block; margin-bottom: 7px; color: var(--lime); font-size: 22px; }
+    .achievement strong { display: block; font-size: 9px; line-height: 1.45; }
+    .achievement small { display: block; margin-top: 4px; color: var(--dim); font-size: 8px; line-height: 1.35; }
+    .reminder-list { display: grid; gap: 8px; margin-top: 15px; }
+    .reminder-row { display: grid; grid-template-columns: 42px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 9px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.025); }
+    .reminder-time { padding: 8px 4px; border-radius: 9px; color: var(--orange); background: rgba(255,174,107,.09); font-family: ui-monospace, monospace; font-size: 10px; text-align: center; }
+    .reminder-row strong { display: block; margin-bottom: 3px; font-size: 10px; }
+    .reminder-row span { color: var(--dim); font-size: 9px; }
+    .reminder-row .mini-btn { color: var(--rose); }
+    .reminder-form { display: grid; grid-template-columns: minmax(0,1fr) 90px auto; gap: 7px; margin-top: 15px; }
+    .reminder-form .field { min-height: 40px; }
+    .reminder-form .btn { min-height: 40px; padding-inline: 10px; font-size: 10px; }
+    .compare-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 5px; }
+    .compare-stage figure { margin: 0; }
+    .compare-stage img { width: 100%; height: min(58vh, 360px); display: block; object-fit: cover; border-radius: 13px; background: #050608; }
+    .compare-stage figcaption { margin-top: 7px; color: var(--muted); font-size: 10px; text-align: center; }
+    .sound-hint { margin: 14px 0 0; color: var(--dim); font-size: 9px; line-height: 1.7; }
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    .mobile-nav { display: none; }
+    .footer { margin-top: 32px; color: var(--dim); font-size: 9px; text-align: center; }
+    .loading { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; background: var(--bg); transition: opacity .35s ease, visibility .35s ease; }
+    .loading.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader { width: 58px; height: 58px; position: relative; border: 1px solid rgba(184,245,109,.3); border-radius: 50%; animation: spin 1.6s linear infinite; }
+    .loader::after { content: ""; width: 10px; height: 10px; position: absolute; top: -5px; left: 24px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 20px var(--lime); }
+    .loading-text { margin-top: 15px; color: var(--dim); font-size: 10px; text-align: center; }
+    .lightbox { align-items: center; }
+    .lightbox-card { width: min(100%, 760px); padding: 12px; }
+    .lightbox-card img { width: 100%; max-height: 78vh; display: block; border-radius: 15px; object-fit: contain; background: #050608; }
+    .lightbox-caption { margin: 11px 4px 2px; color: var(--muted); font-size: 10px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @media (max-width: 1040px) {
+      .layout { grid-template-columns: 185px minmax(0,1fr); gap: 18px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; }
+      .dashboard-grid, .lower-grid, .routine-layout { grid-template-columns: 1fr; }
+      .goal-card { min-height: auto; }
+    }
+    @media (max-width: 780px) {
+      .topbar, .layout { width: min(100% - 28px, 610px); }
+      .topbar { min-height: 72px; }
+      .brand-badge { width: 42px; height: 42px; border-radius: 14px; }
+      .top-actions .pill { display: none; }
+      .layout { display: block; padding-top: 25px; padding-bottom: 93px; }
+      .sidebar { display: none; }
+      .metric-grid { gap: 7px; }
+      .metric { min-height: 105px; padding: 12px 10px; }
+      .metric-icon { width: 28px; height: 28px; font-size: 13px; }
+      .metric-label { font-size: 9px; line-height: 1.35; }
+      .metric-value { font-size: 22px; }
+      .metric-hint { display: none; }
+      .mobile-nav { position: fixed; right: 13px; bottom: calc(10px + var(--safe-bottom)); left: 13px; z-index: 40; display: grid; grid-template-columns: repeat(6,1fr); gap: 3px; padding: 6px; border: 1px solid var(--line-strong); border-radius: 18px; background: rgba(14,17,24,.9); box-shadow: 0 18px 44px rgba(0,0,0,.38); backdrop-filter: blur(22px); }
+      .mobile-nav button { min-height: 49px; display: grid; place-items: center; gap: 1px; border: 0; border-radius: 12px; color: var(--dim); background: transparent; font-size: 15px; }
+      .mobile-nav button span { font-size: 8px; }
+      .mobile-nav button.active { color: var(--lime); background: rgba(184,245,109,.12); }
+      .tools-grid, .photo-grid, .settings-grid { grid-template-columns: 1fr; }
+      .view-head { display: block; }
+      .view-head .actions { margin-top: 16px; }
+    }
+    @media (max-width: 460px) {
+      .brand-badge { width: 38px; height: 38px; border-radius: 12px; padding: 2px; }
+      .wordmark-sub { display: none; }
+      .top-actions .btn-soft { width: 42px; padding: 0; overflow: hidden; font-size: 0; }
+      .top-actions .btn-soft::before { content: "＋"; font-size: 19px; }
+      h1 { font-size: 40px; }
+      .hero-copy { font-size: 12px; }
+      .metric { padding-inline: 8px; }
+      .metric-value { font-size: 20px; }
+      .goal-actions, .modal-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .goal-actions .btn, .modal-actions .btn { width: 100%; }
+      .form-two { grid-template-columns: 1fr; }
+      .routine-big { grid-template-columns: 45px minmax(0,1fr); }
+      .routine-big .actions { grid-column: 2; justify-content: flex-start; }
+      .timeline-photo { grid-template-columns: 65px minmax(0,1fr); }
+      .timeline-photo img { width: 65px; height: 57px; }
+      .timeline-photo strong { grid-column: 2; }
+      .toast { right: 13px; bottom: 80px; max-width: calc(100% - 26px); }
+      .reminder-form { grid-template-columns: minmax(0,1fr) 82px; }
+      .reminder-form .btn { grid-column: 1 / -1; }
+      .achievement-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .compare-stage { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading"><div><div class="loader" aria-hidden="true"></div><div class="loading-text" id="loadingText">نجهز روتينك بهدوء...</div></div></div>
+  <div class="shell">
+    <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="FastRoutine"><span class="brand-badge"><img src="https://cdn.discordapp.com/attachments/1525577238853062909/1528889224063881316/48e31af6-71cb-42aa-a2d9-56b2d8a93c2a.jpg?ex=6a5ff08c&amp;is=6a5e9f0c&amp;hm=6dbf982c6988a48e1652be739296e8afb53244c9d80068d6b385ea70a3dde069" alt="شعار FastRoutine" loading="eager" decoding="async"></span><span class="wordmark-copy"><strong class="wordmark-name">FastRoutine</strong><small class="wordmark-sub">روتينك يصير عادة</small></span></a>
+      <div class="top-actions"><span class="pill"><i class="dot"></i><span id="statusText">مساحتك خاصة</span></span><button class="btn btn-soft" id="quickWeight" type="button">تسجيل وزن</button><button class="icon-btn" id="openSettings" type="button" aria-label="فتح الإعدادات">⚙</button></div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar" aria-label="التنقل الرئيسي">
+        <div class="sidebar-inner">
+          <section class="profile-card"><div class="profile-head"><div class="avatar" id="avatar">ف</div><div><p class="profile-name" id="profileName">صاحب الروتين</p><p class="profile-sub">خطوة اليوم أهم من الكمال</p></div></div><div class="profile-bar"><span id="profileBar"></span></div><div class="profile-foot"><span>تقدم هدفك</span><strong id="profilePercent">0%</strong></div></section>
+          <nav><p class="side-label">مساحتك</p><div class="nav-list"><button class="nav-btn active" data-view="overview" type="button"><span class="nav-symbol">⌂</span><span>اليوم</span><span class="nav-badge" id="navToday">0</span></button><button class="nav-btn" data-view="routine" type="button"><span class="nav-symbol">↗</span><span>روتيني</span></button><button class="nav-btn" data-view="progress" type="button"><span class="nav-symbol">⌁</span><span>تقدم الوزن</span></button><button class="nav-btn" data-view="photos" type="button"><span class="nav-symbol">▣</span><span>صوري</span></button><button class="nav-btn" data-view="tools" type="button"><span class="nav-symbol">✦</span><span>مركز التطور</span></button><button class="nav-btn" data-view="settings" type="button"><span class="nav-symbol">⚙</span><span>الإعدادات</span></button></div></nav>
+          <section class="side-card"><h3>تذكير اليوم</h3><p id="sideTip">لا تقارن يومك بيوم أحد. قارن اليوم بالأمس فقط.</p><div class="shortcut-list"><div class="shortcut"><span>تسجيل وزن</span><kbd>W</kbd></div><div class="shortcut"><span>إضافة روتين</span><kbd>R</kbd></div><div class="shortcut"><span>إغلاق</span><kbd>Esc</kbd></div></div></section>
+        </div>
+      </aside>
+      <main class="content" id="main">
+        <section class="view active" id="view-overview" data-panel="overview">
+          <div class="hero"><div><p class="eyebrow">FastRoutine · <span id="dateLabel">اليوم</span></p><h1 id="welcomeTitle">خلّ يومك <span class="gradient">أقوى من أمس.</span></h1><p class="hero-copy">رتّب خطواتك، راقب وزنك بدون ضغط، وخلّ صورك تحكي التغيير مع الوقت. أنت لا تبني جسدًا فقط؛ أنت تبني نسخة تلتزم بك.</p></div><form class="quick-add" id="quickRoutineForm"><input id="quickRoutineInput" maxlength="90" autocomplete="off" placeholder="أضف خطوة سريعة لروتينك..." aria-label="إضافة خطوة سريعة"><button type="submit">أضف +</button></form></div>
+          <div class="metric-grid"><article class="metric"><div class="metric-top"><div><p class="metric-label">وزنك الآن</p><p class="metric-value" id="metricWeight">—</p></div><div class="metric-icon">◉</div></div><span class="metric-hint">آخر تسجيل</span></article><article class="metric"><div class="metric-top"><div><p class="metric-label">باقي للهدف</p><p class="metric-value" id="metricRemaining">—</p></div><div class="metric-icon">⌁</div></div><span class="metric-hint">حسب اتجاهك</span></article><article class="metric"><div class="metric-top"><div><p class="metric-label">إنجاز اليوم</p><p class="metric-value" id="metricDone">0%</p></div><div class="metric-icon">✓</div></div><span class="metric-hint">من روتينك</span></article><article class="metric"><div class="metric-top"><div><p class="metric-label">أيام الالتزام</p><p class="metric-value" id="metricStreak">0</p></div><div class="metric-icon">↗</div></div><span class="metric-hint">سلسلة متواصلة</span></article></div>
+          <div class="dashboard-grid"><section class="goal-card"><div class="goal-top"><div><p class="goal-kicker">هدفك الرئيسي</p><h2 class="goal-title" id="goalTitle">ابدأ هدفك</h2></div><span class="goal-chip" id="goalChip">جاهز</span></div><div class="weight-visual"><div><p class="weight-big" id="goalCurrent">—<small>كجم</small></p><span class="weight-side">وزنك الحالي</span></div><div class="weight-side"><strong id="goalTarget">— كجم</strong>الهدف النهائي</div></div><div class="progress-track"><div class="progress-fill" id="goalProgress"></div></div><div class="goal-foot"><span>من <strong id="goalStart">—</strong> كجم</span><strong id="goalPercent">0%</strong><span>إلى <strong id="goalEnd">—</strong> كجم</span></div><div class="goal-actions"><button class="btn btn-primary" id="addWeight" type="button">سجّل وزنك اليوم</button><button class="btn btn-ghost" id="addProgressPhoto" type="button">صورة تقدم</button></div></section><section class="routine-card"><div class="section-head"><div><h2>روتين اليوم</h2><p>خطوات صغيرة، نتيجة كبيرة.</p></div><button class="btn btn-ghost" id="openRoutine" type="button">إضافة</button></div><div class="routine-list" id="todayRoutine"></div></section></div>
+          <div class="lower-grid"><section class="chart-card"><div class="section-head"><div><h2>منحنى التغيير</h2><p>كل تسجيل يصير علامة في طريقك.</p></div><button class="btn btn-ghost" id="seeProgress" type="button">التفاصيل</button></div><div class="chart-wrap"><div class="chart-grid"><i></i><i></i><i></i><i></i></div><canvas id="weightChart" aria-label="منحنى تغير الوزن"></canvas><div class="chart-empty" id="chartEmpty">سجّل وزنك عدة مرات لتظهر رحلتك هنا.</div></div><div class="chart-foot"><span>البداية <strong id="chartStart">—</strong></span><span>آخر قراءة <strong id="chartLast">—</strong></span></div></section><section class="check-card"><div class="section-head"><div><h2>فحص سريع</h2><p>هل أعطيت نفسك حقها اليوم؟</p></div><span class="pill" id="checkPercent">0%</span></div><div class="check-progress"><span id="checkLabel">0 من 0</span><div class="check-progress-bar"><span id="checkBar"></span></div></div><div class="check-list" id="checkList"></div></section></div>
+        </section>
+        <section class="view" id="view-routine" data-panel="routine"><div class="view-head"><div><p class="eyebrow">روتيني · على مقاس يومك</p><h2>خطة بسيطة تقدر تلتزم بها.</h2><p>رتّب وقتك من أول صحوة إلى آخر عادة. لا نبحث عن يوم مثالي، نبحث عن يوم قابل للتكرار.</p></div><div class="actions"><button class="btn btn-primary" id="addRoutineBig" type="button">+ خطوة جديدة</button></div></div><div class="routine-layout"><section class="glass full-card"><div class="section-head"><div><h2>خطوات اليوم</h2><p>اضغط على الدائرة عند إنجاز أي خطوة.</p></div><span class="pill" id="routineCount">0 خطوات</span></div><div class="routine-day">اليوم · <span id="routineDate">—</span></div><div class="routine-big-list" id="routineBigList"></div></section><aside class="glass habit-card"><h2>إيقاعك الحالي</h2><p>ملخص سريع لما يتكرر في أسبوعك.</p><div class="habit-stat"><span>متوسط إنجاز اليوم</span><strong id="habitAverage">0%</strong></div><div class="habit-stat"><span>أطول سلسلة</span><strong id="habitBest">0</strong></div><div class="habit-stat"><span>الخطوات المحفوظة</span><strong id="habitTotal">0</strong></div><div class="habit-stat"><span>آخر تحديث</span><strong id="habitUpdated">—</strong></div></aside></div></section>
+        <section class="view" id="view-progress" data-panel="progress"><div class="view-head"><div><p class="eyebrow">تقدم الوزن · بدون جلد ذات</p><h2>أرقامك تخدمك، ما تحكم عليك.</h2><p>سجّل قراءة واقعية في نفس الظروف قدر الإمكان، وشاهد الاتجاه بدل أن تتعلق بيوم واحد.</p></div><div class="actions"><button class="btn btn-primary" id="addWeightProgress" type="button">+ تسجيل قراءة</button></div></div><div class="lower-grid"><section class="chart-card"><div class="section-head"><div><h2>رحلة الوزن</h2><p>اتجاهك من أول قراءة إلى آخر قراءة.</p></div><span class="pill" id="progressTrend">بانتظار البيانات</span></div><div class="chart-wrap" style="height:300px"><div class="chart-grid"><i></i><i></i><i></i><i></i></div><canvas id="weightChartLarge" aria-label="رسم رحلة الوزن"></canvas><div class="chart-empty" id="chartEmptyLarge">سجّل أول قراءة لتبدأ الرحلة.</div></div><div class="chart-foot"><span>أول قراءة <strong id="largeStart">—</strong></span><span>الهدف <strong id="largeTarget">—</strong></span><span>آخر قراءة <strong id="largeLast">—</strong></span></div></section><section class="glass full-card"><div class="section-head"><div><h2>آخر القراءات</h2><p>تاريخك الصغير مع الميزان.</p></div></div><div class="history-list" id="weightHistory"></div></section></div></section>
+        <section class="view" id="view-photos" data-panel="photos"><div class="view-head"><div><p class="eyebrow">صور التطور · شاهد الفرق</p><h2>لا تستعجل النتيجة، وثّق الطريق.</h2><p>صورة البداية تحفظ وعدك، والصور الجديدة تذكرك أن التقدم أحيانًا يظهر قبل أن يظهر الرقم.</p></div><div class="actions"><button class="btn btn-primary" id="addPhotoBig" type="button">+ صورة جديدة</button></div></div><div class="photo-grid"><article class="photo-card"><div class="photo-frame" id="beforeFrame"><div class="photo-placeholder"><b>○</b><span>صورة البداية</span><small>أول لقطة قبل الرحلة</small></div></div><div class="photo-info"><h3>من هنا بدأت</h3><p id="beforeMeta">لم تضف صورة البداية بعد.</p><div class="photo-actions"><button class="btn btn-ghost" id="replaceBefore" type="button">إضافة صورة</button><button class="btn btn-ghost" id="viewBefore" type="button" disabled>عرض</button></div></div></article><article class="photo-card"><div class="photo-frame" id="latestFrame"><div class="photo-placeholder"><b>↗</b><span>آخر صورة</span><small>أضف صورة لمقارنة رحلتك</small></div></div><div class="photo-info"><h3>آخر تحديث</h3><p id="latestMeta">لا توجد صورة حديثة.</p><div class="photo-actions"><button class="btn btn-primary" id="replaceLatest" type="button">صورة اليوم</button><button class="btn btn-ghost" id="viewLatest" type="button" disabled>عرض</button></div></div></article><article class="photo-card"><div class="photo-frame"><div class="photo-placeholder"><b>↔</b><span>مقارنة هادئة</span><small>تظهر بعد إضافة صورتين</small></div></div><div class="photo-info"><h3>قبل وبعد</h3><p>افتح الصورتين جنبًا إلى جنب عندما تكون مستعدًا.</p><div class="photo-actions"><button class="btn btn-soft" id="comparePhotos" type="button" disabled>قارن الآن</button></div></div></article></div><section class="glass full-card" style="margin-top:16px"><div class="section-head"><div><h2>أرشيف الصور</h2><p>كل لقطة مرتبطة بتاريخ ووزن، إذا اخترت ذلك.</p></div><span class="pill" id="photoCount">0 صور</span></div><div class="photo-timeline" id="photoTimeline"></div></section></section>
+        <section class="view" id="view-tools" data-panel="tools"><div class="view-head"><div><p class="eyebrow">مركز التطور · أكثر من رقم</p><h2>حوّل الالتزام إلى لعبة لطيفة.</h2><p>تحدّ نفسك، افهم احتياج جسمك، وخذ تذكيرًا في وقته بدون إزعاج.</p></div></div><div class="tools-grid"><section class="glass tool-card challenge-card"><div class="challenge-top"><div><p class="tool-kicker">تحدي جديد</p><h2>خلّ عندك وعد قصير.</h2><p id="challengeDescription">اختر مدة تناسب يومك، وكل إنجاز صغير يحسب لك.</p></div><span class="pill" id="challengeStatus">جاهز</span></div><div class="challenge-progress"><strong id="challengeDays">0%</strong><span><b id="challengeNameDisplay">لا يوجد تحدي نشط</b><span id="challengeDayLabel">ابدأ تحديك الأول اليوم.</span></span></div><div class="progress-track"><div class="progress-fill" id="challengeBar"></div></div><form id="challengeForm"><div class="form-two" style="margin-top:17px"><div class="form-field"><label for="challengeName">اسم التحدي</label><input class="field" id="challengeName" maxlength="45" placeholder="مثال: 30 يوم التزام"></div><div class="form-field"><label for="challengeDuration">المدة</label><select class="field" id="challengeDuration"><option value="7">7 أيام</option><option value="21">21 يوم</option><option value="30" selected>30 يوم</option><option value="90">90 يوم</option></select></div></div><div class="challenge-actions"><button class="btn btn-primary" type="submit">ابدأ التحدي</button><button class="btn btn-ghost" id="resetChallenge" type="button">إعادة البدء</button></div></form></section><section class="glass tool-card"><div class="tool-card-head"><div><p class="tool-kicker">حسابات اللياقة</p><h2>أرقام تساعدك تفهم جسمك.</h2><p>تقديرات عامة بالكيلوغرام والسعرات، وليست بديلًا عن المختص.</p></div><span class="pill" id="fitnessStatus">أضف بياناتك</span></div><div class="fitness-grid"><div class="fitness-stat"><span>BMI · مؤشر الكتلة</span><strong id="fitnessBmi">—</strong></div><div class="fitness-stat"><span>BMR · حرق الراحة</span><strong id="fitnessBmr">—</strong></div><div class="fitness-stat"><span>سعرات يومية تقريبية</span><strong id="fitnessCalories">—</strong></div><div class="fitness-stat"><span>بروتين مقترح</span><strong id="fitnessProtein">—</strong></div><div class="fitness-stat"><span>ماء يومي مقترح</span><strong id="fitnessWater">—</strong></div><div class="fitness-stat"><span>وزنك المستخدم</span><strong id="fitnessWeight">—</strong></div></div><p class="fitness-note" id="fitnessNote">أدخل طولك وعمرك من الإعدادات حتى نحسبها لك.</p></section><section class="glass tool-card"><div class="tool-card-head"><div><p class="tool-kicker">نظام الإنجازات</p><h2>كل علامة تقول إنك مستمر.</h2><p>الإنجازات تنفتح تلقائيًا مع روتينك وصورك وهدفك.</p></div><span class="pill" id="achievementCount">0 / 6</span></div><div class="achievement-grid" id="achievementGrid"></div></section><section class="glass tool-card"><div class="tool-card-head"><div><p class="tool-kicker">تذكيرات ذكية</p><h2>تذكير في الوقت الصح.</h2><p>تعمل أثناء فتح الموقع، وتظهر لك بصريًا وقد ترسل تنبيهًا إذا سمحت المتصفح.</p></div><span class="pill" id="reminderCount">0 مفعلة</span></div><div class="reminder-list" id="reminderList"></div><form class="reminder-form" id="reminderForm"><input class="field" id="reminderName" maxlength="45" required placeholder="مثال: اشرب ماء" aria-label="اسم التذكير"><input class="field" id="reminderTime" type="time" required aria-label="وقت التذكير"><button class="btn btn-primary" type="submit">إضافة</button></form></section></div></section>
+        <section class="view" id="view-settings" data-panel="settings"><div class="view-head"><div><p class="eyebrow">الإعدادات · خله يشبهك</p><h2>كل شيء واضح وبسيط.</h2><p>غيّر بيانات هدفك أو نظّم طريقة ظهور FastRoutine لك.</p></div></div><div class="settings-grid"><section class="settings-card"><h2>ملف الهدف</h2><p>هذه البيانات تساعدنا نعرض تقدمك بشكل صحيح.</p><div class="setting-row"><div class="setting-copy"><strong>الاسم</strong><span>يظهر في الترحيب فقط.</span></div><input class="field" id="settingsName" maxlength="30" type="text" aria-label="الاسم"></div><div class="setting-row"><div class="setting-copy"><strong>الهدف</strong><span>زيادة أو خفض الوزن.</span></div><select class="field" id="settingsDirection" aria-label="اتجاه الهدف"><option value="down">أريد أن أنزل</option><option value="up">أريد أن أرتفع</option></select></div><div class="setting-row"><div class="setting-copy"><strong>الوزن المستهدف</strong><span>بالكيلوغرام.</span></div><input class="field" id="settingsTarget" type="number" min="20" max="400" step="0.1" aria-label="الوزن المستهدف"></div><div class="form-two" style="margin-top:15px"><div class="form-field"><label for="settingsHeight">الطول (سم)</label><input class="field" id="settingsHeight" type="number" min="100" max="240" placeholder="175"></div><div class="form-field"><label for="settingsAge">العمر</label><input class="field" id="settingsAge" type="number" min="13" max="100" placeholder="25"></div></div><div class="form-two" style="margin-top:11px"><div class="form-field"><label for="settingsSex">البيولوجي للحسبة</label><select class="field" id="settingsSex"><option value="male">ذكر</option><option value="female">أنثى</option></select></div><div class="form-field"><label for="settingsActivity">نشاطك اليومي</label><select class="field" id="settingsActivity"><option value="1.2">قليل</option><option value="1.375">خفيف</option><option value="1.55" selected>متوسط</option><option value="1.725">عالٍ</option><option value="1.9">رياضي جدًا</option></select></div></div><button class="btn btn-primary" id="saveSettings" type="button" style="margin-top:17px">حفظ التغييرات</button></section><section class="settings-card"><h2>سلوك التطبيق</h2><p>اختيارات صغيرة تخلي التجربة أهدأ.</p><div class="setting-row"><div class="setting-copy"><strong>الحركة الناعمة</strong><span>حركات خفيفة للبطاقات والخلفية.</span></div><button class="toggle on" data-setting="motion" type="button" aria-label="الحركة الناعمة"></button></div><div class="setting-row"><div class="setting-copy"><strong>رسائل التذكير</strong><span>تذكير بصري عند الحفظ والإنجاز.</span></div><button class="toggle on" data-setting="reminders" type="button" aria-label="رسائل التذكير"></button></div><div class="setting-row"><div class="setting-copy"><strong>المؤثرات الصوتية</strong><span>نقرات خفيفة عند الضغط والإنجاز.</span></div><button class="toggle on" data-setting="sound" type="button" aria-label="المؤثرات الصوتية"></button></div><p class="sound-hint">تقدر توقف الصوت بأي وقت. الصوت لا يبدأ تلقائيًا إلا بعد أول تفاعل منك.</p><div class="setting-row"><div class="setting-copy"><strong>الوحدة</strong><span>الوحدة المستخدمة في الوزن.</span></div><strong style="color:var(--lime);font-size:11px">كيلوغرام / kg</strong></div></section><section class="settings-card"><h2>بياناتك</h2><p>تُحفظ بياناتك داخل مساحة التطبيق. خذ نسخة عند الحاجة.</p><div class="actions"><button class="btn btn-soft" id="exportData" type="button">تصدير نسخة JSON</button><button class="btn btn-danger" id="resetData" type="button">مسح بياناتي</button></div></section></div></section>
+        <p class="footer">FastRoutine · التغيير الحقيقي يبدأ من خطوة تتكرر</p>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="التنقل السريع"><button class="active" data-view="overview" type="button">⌂<span>اليوم</span></button><button data-view="routine" type="button">↗<span>روتيني</span></button><button data-view="progress" type="button">⌁<span>التقدم</span></button><button data-view="photos" type="button">▣<span>صوري</span></button><button data-view="tools" type="button">✦<span>التطور</span></button><button data-view="settings" type="button">⚙<span>الإعدادات</span></button></nav>
+  </div>
+  <div class="modal-backdrop" id="onboardingModal"><section class="modal-card onboard" role="dialog" aria-modal="true" aria-labelledby="onboardTitle"><div class="onboard-header"><div class="onboard-mark" aria-hidden="true"><img src="https://cdn.discordapp.com/attachments/1525577238853062909/1528889224063881316/48e31af6-71cb-42aa-a2d9-56b2d8a93c2a.jpg?ex=6a5ff08c&amp;is=6a5e9f0c&amp;hm=6dbf982c6988a48e1652be739296e8afb53244c9d80068d6b385ea70a3dde069" alt=""></div><div><h2 id="onboardTitle">خلّنا نعرف نقطة البداية.</h2><p>قبل ما نرتب روتينك، سجّل وزنك الحالي وهدفك. لا يوجد حكم هنا، فقط بداية واضحة.</p></div></div><form id="onboardingForm"><div class="form-grid"><div class="form-field"><label for="onboardName">وش تحب نناديك؟</label><input id="onboardName" maxlength="30" required placeholder="مثال: عبدالله"></div><div class="form-two"><div class="form-field"><label for="onboardWeight">وزنك الآن</label><div class="weight-input-wrap"><input id="onboardWeight" type="number" min="20" max="400" step="0.1" required placeholder="80"><span class="weight-unit">kg</span></div></div><div class="form-field"><label for="onboardTarget">هدفك بالوزن</label><div class="weight-input-wrap"><input id="onboardTarget" type="number" min="20" max="400" step="0.1" required placeholder="72"><span class="weight-unit">kg</span></div></div></div><div class="form-two"><div class="form-field"><label for="onboardHeight">طولك <span style="color:var(--dim)">(اختياري)</span></label><input id="onboardHeight" type="number" min="100" max="240" placeholder="175"><span style="display:block;margin-top:5px;color:var(--dim);font-size:9px">بالسنتيمتر</span></div><div class="form-field"><label for="onboardAge">عمرك <span style="color:var(--dim)">(اختياري)</span></label><input id="onboardAge" type="number" min="13" max="100" placeholder="25"></div></div><div class="form-two"><div class="form-field"><label for="onboardSex">البيولوجي للحسبة</label><select id="onboardSex"><option value="male">ذكر</option><option value="female">أنثى</option></select></div><div class="form-field"><label for="onboardActivity">نشاطك اليومي</label><select id="onboardActivity"><option value="1.2">قليل</option><option value="1.375">خفيف</option><option value="1.55" selected>متوسط</option><option value="1.725">عالٍ</option><option value="1.9">رياضي جدًا</option></select></div></div><div class="form-field"><label>وش هدفك؟</label><div class="goal-choice"><button class="choice active" data-direction="down" type="button">أبي أنزل بالوزن</button><button class="choice" data-direction="up" type="button">أبي أزيد بالوزن</button></div></div><div class="form-field"><label for="onboardGoal">سمِّ هدفك</label><input id="onboardGoal" maxlength="60" placeholder="مثال: أصير معضل وأقوى"></div><div class="form-field"><label for="onboardDate">متى تحب تقرّب من هدفك؟ <span style="color:var(--dim)">(اختياري)</span></label><input id="onboardDate" type="date"></div><div class="form-field"><label>صورة البداية <span style="color:var(--dim)">(اختيارية)</span></label><div class="photo-drop" id="onboardDrop"><div class="photo-drop-content"><b>＋</b><span>صوّر جسمك أو اختر صورة من جهازك</span><small>تبقى داخل مساحتك الخاصة</small></div><input class="photo-file" id="onboardPhoto" type="file" accept="image/*" capture="environment" aria-label="صورة البداية"></div></div></div><div class="modal-actions"><button class="btn btn-primary" type="submit">ابدأ FastRoutine</button></div></form></section></div>
+  <div class="modal-backdrop" id="weightModal" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="weightTitle"><button class="modal-close" data-close="weightModal" type="button" aria-label="إغلاق">×</button><h2 id="weightTitle">سجّل وزنك</h2><p class="modal-subtitle">قراءة واحدة لا تحددك. خذ الرقم كما هو وسجله بدون توتر.</p><form id="weightForm"><div class="form-grid"><div class="form-field"><label for="weightValue">الوزن الحالي بالكيلو</label><div class="weight-input-wrap"><input id="weightValue" type="number" min="20" max="400" step="0.1" required placeholder="79.5"><span class="weight-unit">kg</span></div></div><div class="form-field"><label for="weightNote">ملاحظة <span style="color:var(--dim)">(اختياري)</span></label><textarea id="weightNote" maxlength="180" placeholder="مثال: بعد الاستيقاظ وقبل الفطور"></textarea></div></div><div class="modal-actions"><button class="btn btn-ghost" data-close="weightModal" type="button">إلغاء</button><button class="btn btn-primary" type="submit">حفظ القراءة</button></div></form></section></div>
+  <div class="modal-backdrop" id="routineModal" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="routineTitle"><button class="modal-close" data-close="routineModal" type="button" aria-label="إغلاق">×</button><h2 id="routineTitle">أضف خطوة لروتينك</h2><p class="modal-subtitle">خلها واضحة وقابلة للإنجاز. الخطوة الصغيرة التي تتكرر تفوز.</p><form id="routineForm"><div class="form-grid"><div class="form-field"><label for="routineName">اسم الخطوة</label><input id="routineName" maxlength="70" required placeholder="مثال: تمرين مقاومة"></div><div class="form-two"><div class="form-field"><label for="routineTime">الوقت</label><input id="routineTime" type="time" value="07:00"></div><div class="form-field"><label for="routineCategory">التصنيف</label><select id="routineCategory"><option value="morning">صباح</option><option value="training">تمرين</option><option value="food">غذاء</option><option value="recovery">تعافي</option><option value="other">عام</option></select></div></div><div class="form-field"><label for="routineDetail">تفصيل بسيط <span style="color:var(--dim)">(اختياري)</span></label><textarea id="routineDetail" maxlength="160" placeholder="مثال: 3 مجموعات × 10 تكرارات"></textarea></div></div><div class="modal-actions"><button class="btn btn-ghost" data-close="routineModal" type="button">إلغاء</button><button class="btn btn-primary" type="submit">حفظ الخطوة</button></div></form></section></div>
+  <div class="modal-backdrop" id="photoModal" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="photoTitle"><button class="modal-close" data-close="photoModal" type="button" aria-label="إغلاق">×</button><h2 id="photoTitle">أضف صورة تقدم</h2><p class="modal-subtitle">صوّر في إضاءة ومكان قريبين من المرات السابقة حتى تلاحظ الفرق بهدوء.</p><form id="photoForm"><div class="form-grid"><div class="form-field"><label>الصورة</label><div class="photo-drop" id="photoDrop"><div class="photo-drop-content"><b>＋</b><span>التقط صورة أو اختر من جهازك</span><small>نضغط الصورة لتبقى خفيفة وآمنة</small></div><input class="photo-file" id="photoFile" type="file" accept="image/*" capture="environment" aria-label="اختيار صورة تقدم"></div></div><div class="form-two"><div class="form-field"><label for="photoWeight">وزنك وقت الصورة <span style="color:var(--dim)">(اختياري)</span></label><input id="photoWeight" type="number" min="20" max="400" step="0.1" placeholder="79.5"></div><div class="form-field"><label for="photoLabel">عنوان الصورة</label><input id="photoLabel" maxlength="45" placeholder="الأسبوع الثاني"></div></div><div class="form-field"><label for="photoNote">ملاحظة <span style="color:var(--dim)">(اختياري)</span></label><textarea id="photoNote" maxlength="180" placeholder="كيف كان شعورك وقتها؟"></textarea></div></div><div class="modal-actions"><button class="btn btn-ghost" data-close="photoModal" type="button">إلغاء</button><button class="btn btn-primary" type="submit">حفظ الصورة</button></div></form></section></div>
+  <div class="modal-backdrop lightbox" id="lightbox" hidden><section class="modal-card lightbox-card" role="dialog" aria-modal="true"><button class="modal-close" data-close="lightbox" type="button" aria-label="إغلاق">×</button><img id="lightboxImage" alt="صورة من رحلة FastRoutine"><div class="compare-stage" id="compareStage" hidden><figure><img id="compareBefore" alt="صورة البداية"><figcaption>البداية</figcaption></figure><figure><img id="compareLatest" alt="آخر صورة تقدم"><figcaption>آخر تحديث</figcaption></figure></div><p class="lightbox-caption" id="lightboxCaption"></p></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'fastroutine_workspace_v1';
+      const DAY = 86400000;
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+      const id = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+      const iso = () => new Date().toISOString();
+      const today = () => new Date().toISOString().slice(0, 10);
+      const dateText = (value, options = { day: 'numeric', month: 'short' }) => { try { return new Intl.DateTimeFormat('ar', options).format(new Date(value)); } catch { return String(value || ''); } };
+      const timeText = (value) => { try { return new Intl.DateTimeFormat('ar', { hour: 'numeric', minute: '2-digit' }).format(new Date(value)); } catch { return ''; } };
+      const format = (text, values = {}) => Object.entries(values).reduce((out, [key, value]) => out.replaceAll(`{${key}}`, String(value)), text);
+      const tr = (key, fallback, values = {}) => {
+        const translated = window.miniappI18n?.t?.(`fastRoutine.${key}`, values);
+        return format(translated && translated !== `fastRoutine.${key}` ? translated : fallback, values);
+      };
+      const defaultState = {
+        profile: { setup: false, name: '', startWeight: 0, targetWeight: 0, direction: 'down', goal: '', targetDate: '', startPhoto: null, height: 0, age: 0, sex: 'male', activityLevel: 1.55 },
+        weights: [],
+        photos: [],
+        routines: [],
+        checks: {},
+        settings: { motion: true, reminders: true, sound: true },
+        challenge: { active: false, name: '', duration: 30, startDate: '', completedDays: [] },
+        reminders: [],
+        streak: 0,
+        lastActive: '',
+        activity: []
+      };
+      let state = structuredClone(defaultState);
+      let selectedDirection = 'down';
+      let toastTimer = null;
+      let pendingPhoto = null;
+      let editingRoutineId = null;
+      let reminderTimer = null;
+      let lastReminderStamp = '';
+      const audio = { context: null };
+      const storage = () => window.miniappsAI?.storage;
+      function playSound(kind = 'click') {
+        if (!state.settings.sound) return;
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          audio.context ||= new AudioContext();
+          if (audio.context.state === 'suspended') audio.context.resume();
+          const tones = { click: 520, nav: 390, success: 660, complete: 880, reminder: 610, error: 180 };
+          const oscillator = audio.context.createOscillator();
+          const gain = audio.context.createGain();
+          const now = audio.context.currentTime;
+          oscillator.type = kind === 'error' ? 'sine' : 'triangle';
+          oscillator.frequency.setValueAtTime(tones[kind] || tones.click, now);
+          if (kind === 'complete') oscillator.frequency.exponentialRampToValueAtTime(1100, now + .16);
+          gain.gain.setValueAtTime(.0001, now);
+          gain.gain.exponentialRampToValueAtTime(kind === 'reminder' ? .055 : .04, now + .012);
+          gain.gain.exponentialRampToValueAtTime(.0001, now + (kind === 'error' ? .18 : .13));
+          oscillator.connect(gain).connect(audio.context.destination);
+          oscillator.start(now);
+          oscillator.stop(now + (kind === 'error' ? .2 : .15));
+        } catch { /* audio is an enhancement; never block the app */ }
+      }
+      function showToast(message) {
+        const toast = $('#toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+      async function loadState() {
+        try { const raw = await storage()?.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; }
+      }
+      async function saveState() {
+        try { await storage()?.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { showToast(tr('saveError', 'تعذر الحفظ الآن، لكن التغييرات موجودة مؤقتًا.')); }
+      }
+      function merge(saved) {
+        if (!saved || typeof saved !== 'object') return;
+        state = { ...structuredClone(defaultState), ...saved, profile: { ...defaultState.profile, ...(saved.profile || {}) }, settings: { ...defaultState.settings, ...(saved.settings || {}) }, challenge: { ...defaultState.challenge, ...(saved.challenge || {}), completedDays: Array.isArray(saved.challenge?.completedDays) ? saved.challenge.completedDays : [] }, reminders: Array.isArray(saved.reminders) ? saved.reminders : [], weights: Array.isArray(saved.weights) ? saved.weights : [], photos: Array.isArray(saved.photos) ? saved.photos : [], routines: Array.isArray(saved.routines) ? saved.routines : [], activity: Array.isArray(saved.activity) ? saved.activity : [], checks: saved.checks && typeof saved.checks === 'object' ? saved.checks : {} };
+      }
+      function activity(kind, title, detail = '') {
+        state.activity.unshift({ id: id(), kind, title, detail, at: iso() });
+        state.activity = state.activity.slice(0, 100);
+      }
+      function addVisit() {
+        const day = today();
+        if (state.lastActive === day) return;
+        const old = state.lastActive ? new Date(`${state.lastActive}T12:00:00`) : null;
+        const current = new Date(`${day}T12:00:00`);
+        const gap = old ? Math.round((current - old) / DAY) : 0;
+        state.streak = gap === 1 ? Number(state.streak || 0) + 1 : 1;
+        state.lastActive = day;
+        activity('visit', tr('activity.opened', 'فتحت FastRoutine'), tr('activity.started', 'بدأت يومًا جديدًا من روتينك.'));
+      }
+      function openModal(name) {
+        const modal = $(`#${name}`);
+        if (!modal) return;
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => modal.querySelector('input,textarea,select,button')?.focus(), 40);
+      }
+      function closeModal(name) {
+        const modal = $(`#${name}`);
+        if (!modal) return;
+        modal.hidden = true;
+        if ($$('.modal-backdrop:not([hidden])').length === 0) document.body.style.overflow = '';
+      }
+      function closeAll() { $$('.modal-backdrop').forEach((modal) => { if (modal.id !== 'onboardingModal' || state.profile.setup) modal.hidden = true; }); document.body.style.overflow = state.profile.setup ? 'hidden' : ''; }
+      function setView(view) {
+        $$('.view').forEach((panel) => panel.classList.toggle('active', panel.dataset.panel === view));
+        $$('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === view));
+        if (view === 'progress') drawCharts();
+      }
+      function number(value) { const n = Number(value); return Number.isFinite(n) ? n : 0; }
+      function latestWeight() { return state.weights.length ? number(state.weights[0].value) : number(state.profile.startWeight); }
+      function progressPercent() {
+        const start = number(state.profile.startWeight); const target = number(state.profile.targetWeight); const current = latestWeight();
+        if (!start || !target || start === target) return 0;
+        const raw = state.profile.direction === 'down' ? ((start - current) / (start - target)) * 100 : ((current - start) / (target - start)) * 100;
+        return Math.min(100, Math.max(0, raw));
+      }
+      function remainingWeight() {
+        const target = number(state.profile.targetWeight); const current = latestWeight();
+        return Math.abs(current - target);
+      }
+      function todayRoutines() { return state.routines.slice().sort((a, b) => String(a.time || '').localeCompare(String(b.time || ''))); }
+      function checkKey() { return today(); }
+      function checkState() { return state.checks[checkKey()] || {}; }
+      function routineDoneCount() { const checks = checkState(); return state.routines.filter((item) => checks[item.id]).length; }
+      function routinePercent() { return state.routines.length ? Math.round((routineDoneCount() / state.routines.length) * 100) : 0; }
+      function completedRoutineTotal() { return Object.values(state.checks || {}).reduce((total, day) => total + Object.values(day || {}).filter(Boolean).length, 0); }
+      function fitnessData() {
+        const weight = latestWeight(); const height = number(state.profile.height); const age = number(state.profile.age);
+        if (!weight || !height || !age) return null;
+        const bmi = weight / ((height / 100) ** 2); const bmr = (10 * weight) + (6.25 * height) - (5 * age) + (state.profile.sex === 'female' ? -161 : 5); const multiplier = number(state.profile.activityLevel) || 1.55;
+        return { weight, bmi, bmr, calories: bmr * multiplier, protein: weight * 1.6, water: weight * .033 };
+      }
+      function achievementDefinitions() {
+        const photoCount = state.photos.length + (state.profile.startPhoto ? 1 : 0);
+        const progress = progressPercent();
+        return [
+          { icon: '◉', title: tr('achievement.firstWeight', 'أول قراءة'), note: tr('achievement.firstWeightNote', 'بدأت الرحلة'), unlocked: state.weights.length > 0 },
+          { icon: '↗', title: tr('achievement.week', 'أسبوع التزام'), note: tr('achievement.weekNote', '7 أيام متواصلة'), unlocked: Number(state.streak) >= 7 },
+          { icon: '✓', title: tr('achievement.habit', 'صانع العادة'), note: tr('achievement.habitNote', '10 خطوات منجزة'), unlocked: completedRoutineTotal() >= 10 },
+          { icon: '▣', title: tr('achievement.camera', 'أول توثيق'), note: tr('achievement.cameraNote', 'أضفت صورة'), unlocked: photoCount > 0 },
+          { icon: '½', title: tr('achievement.half', 'نصف الطريق'), note: tr('achievement.halfNote', 'وصلت 50%'), unlocked: progress >= 50 },
+          { icon: '★', title: tr('achievement.goal', 'وصلت للهدف'), note: tr('achievement.goalNote', '100% منجز'), unlocked: progress >= 100 }
+        ];
+      }
+      function renderChallenge() {
+        const challenge = state.challenge || defaultState.challenge; const duration = number(challenge.duration) || 30; const completed = Array.isArray(challenge.completedDays) ? challenge.completedDays.length : 0; const percent = challenge.active ? Math.min(100, Math.round((completed / duration) * 100)) : 0;
+        $('#challengeDays').textContent = `${percent}%`;
+        $('#challengeBar').style.width = `${percent}%`;
+        $('#challengeStatus').textContent = challenge.active ? (percent >= 100 ? 'اكتمل' : `${completed}/${duration} يوم`) : 'جاهز';
+        $('#challengeNameDisplay').textContent = challenge.active ? challenge.name : 'لا يوجد تحدي نشط';
+        $('#challengeDayLabel').textContent = challenge.active ? (percent >= 100 ? 'أثبتّ لنفسك أنك تقدر.' : `بدأ في ${dateText(challenge.startDate)}`) : 'ابدأ تحديك الأول اليوم.';
+        $('#challengeName').value = challenge.active ? challenge.name : '';
+        $('#challengeDuration').value = String(duration);
+      }
+      function renderFitness() {
+        const data = fitnessData(); const ids = { bmi: 'fitnessBmi', bmr: 'fitnessBmr', calories: 'fitnessCalories', protein: 'fitnessProtein', water: 'fitnessWater', weight: 'fitnessWeight' };
+        if (!data) { Object.values(ids).forEach((key) => { $(`#${key}`).textContent = '—'; }); $('#fitnessStatus').textContent = 'أضف بياناتك'; $('#fitnessNote').textContent = tr('fitness.missing', 'أدخل طولك وعمرك من الإعدادات حتى نحسبها لك.'); return; }
+        $(`#${ids.bmi}`).textContent = data.bmi.toFixed(1); $(`#${ids.bmr}`).textContent = `${Math.round(data.bmr)}`; $(`#${ids.calories}`).textContent = `${Math.round(data.calories)}`; $(`#${ids.protein}`).textContent = `${Math.round(data.protein)} g`; $(`#${ids.water}`).textContent = `${data.water.toFixed(1)} L`; $(`#${ids.weight}`).textContent = `${data.weight.toFixed(1)} kg`; $('#fitnessStatus').textContent = 'محسوبة'; $('#fitnessNote').textContent = tr('fitness.note', 'تقدير السعرات مبني على بياناتك ونشاطك اليومي.');
+      }
+      function renderAchievements() {
+        const items = achievementDefinitions(); const unlocked = items.filter((item) => item.unlocked).length;
+        $('#achievementCount').textContent = `${unlocked} / ${items.length}`;
+        $('#achievementGrid').innerHTML = items.map((item) => `<article class="achievement ${item.unlocked ? 'unlocked' : ''}"><span class="achievement-icon">${item.icon}</span><strong>${esc(item.title)}</strong><small>${esc(item.unlocked ? tr('achievement.unlocked', 'مفتوح') : item.note)}</small></article>`).join('');
+      }
+      function renderReminders() {
+        const reminders = Array.isArray(state.reminders) ? state.reminders : []; const enabled = reminders.filter((item) => item.enabled !== false).length;
+        $('#reminderCount').textContent = `${enabled} مفعلة`;
+        $('#reminderList').innerHTML = reminders.length ? reminders.slice().sort((a, b) => String(a.time).localeCompare(String(b.time))).map((item) => `<div class="reminder-row" data-reminder-id="${esc(item.id)}"><span class="reminder-time">${esc(item.time)}</span><div><strong>${esc(item.name)}</strong><span>${item.enabled === false ? 'متوقف مؤقتًا' : 'يظهر أثناء وقتك النشط'}</span></div><button class="mini-btn" data-reminder-action="delete" type="button" aria-label="حذف التذكير">×</button></div>`).join('') : `<div class="routine-empty">${tr('reminder.empty', 'أضف أول تذكير مثل شرب الماء أو وقت التمرين.')}</div>`;
+      }
+      function renderTools() { renderChallenge(); renderFitness(); renderAchievements(); renderReminders(); }
+      function createDefaultReminders() { return [{ id: id(), name: 'اشرب ماء', time: '10:00', enabled: true }, { id: id(), name: 'وقت التمرين', time: '18:00', enabled: true }, { id: id(), name: 'استعد للنوم', time: '22:30', enabled: true }]; }
+      function checkReminders() {
+        if (!state.settings.reminders || !state.profile.setup) return;
+        const now = new Date(); const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`; const stamp = `${today()}-${time}`;
+        const reminder = state.reminders.find((item) => item.enabled !== false && item.time === time);
+        if (!reminder || lastReminderStamp === stamp) return;
+        lastReminderStamp = stamp; playSound('reminder'); showToast(`⏰ ${reminder.name}`);
+        try { if ('Notification' in window && Notification.permission === 'granted') new Notification('FastRoutine', { body: reminder.name }); } catch { /* browser notifications are optional */ }
+      }
+      function renderProfile() {
+        const name = state.profile.name || 'صاحب الروتين';
+        $('#profileName').textContent = name;
+        $('#avatar').textContent = name.trim().charAt(0) || 'ف';
+        $('#settingsName').value = name;
+        $('#settingsHeight').value = state.profile.height || '';
+        $('#settingsAge').value = state.profile.age || '';
+        $('#settingsSex').value = state.profile.sex || 'male';
+        $('#settingsActivity').value = String(state.profile.activityLevel || 1.55);
+        $('#dateLabel').textContent = dateText(new Date(), { weekday: 'long', day: 'numeric', month: 'long' });
+        $('#routineDate').textContent = dateText(new Date(), { day: 'numeric', month: 'long' });
+        $('#welcomeTitle').innerHTML = `${esc(tr('welcome.prefix', 'خلّ يومك'))} <span class="gradient">${esc(tr('welcome.highlight', 'أقوى من أمس.'))}</span>`;
+      }
+      function renderGoal() {
+        const p = progressPercent(); const current = latestWeight(); const target = number(state.profile.targetWeight); const start = number(state.profile.startWeight);
+        $('#goalTitle').textContent = state.profile.goal || (state.profile.direction === 'down' ? 'نزول أقوى' : 'زيادة صحية');
+        $('#goalChip').textContent = p >= 100 ? 'وصلت للهدف' : `${Math.round(p)}% منجز`;
+        $('#goalCurrent').innerHTML = `${current ? current.toFixed(1) : '—'}<small>كجم</small>`;
+        $('#goalTarget').textContent = target ? `${target.toFixed(1)} كجم` : '— كجم';
+        $('#goalStart').textContent = start ? start.toFixed(1) : '—';
+        $('#goalEnd').textContent = target ? target.toFixed(1) : '—';
+        $('#goalPercent').textContent = `${Math.round(p)}%`;
+        $('#goalProgress').style.width = `${p}%`;
+        $('#profileBar').style.width = `${p}%`;
+        $('#profilePercent').textContent = `${Math.round(p)}%`;
+        $('#metricWeight').textContent = current ? `${current.toFixed(1)}` : '—';
+        $('#metricRemaining').textContent = target && current ? `${remainingWeight().toFixed(1)}` : '—';
+        $('#metricDone').textContent = `${routinePercent()}%`;
+        $('#metricStreak').textContent = state.streak || 0;
+        $('#navToday').textContent = `${routineDoneCount()}/${state.routines.length}`;
+        $('#largeStart').textContent = start ? `${start.toFixed(1)} kg` : '—';
+        $('#largeTarget').textContent = target ? `${target.toFixed(1)} kg` : '—';
+        $('#largeLast').textContent = current ? `${current.toFixed(1)} kg` : '—';
+        $('#chartStart').textContent = start ? `${start.toFixed(1)} kg` : '—';
+        $('#chartLast').textContent = current ? `${current.toFixed(1)} kg` : '—';
+      }
+      function routineMarkup(item, big = false) {
+        const done = Boolean(checkState()[item.id]);
+        const detail = item.detail ? esc(item.detail) : tr('routine.noDetail', 'خطوة بسيطة في طريقك.');
+        if (big) return `<article class="routine-big ${done ? 'done' : ''}" data-routine-id="${esc(item.id)}"><div class="routine-time-box">${esc(item.time || '—')}</div><div><h3>${esc(item.name)}</h3><p>${detail}</p></div><div class="actions"><button class="check ${done ? 'done' : ''}" data-routine-action="toggle" type="button" aria-label="${done ? 'إلغاء الإنجاز' : 'تحديد كمنجز'}">✓</button><button class="mini-btn" data-routine-action="edit" type="button" aria-label="تعديل الخطوة">⋯</button></div></article>`;
+        return `<article class="routine-item ${done ? 'done' : ''}" data-routine-id="${esc(item.id)}"><button class="check ${done ? 'done' : ''}" data-routine-action="toggle" type="button" aria-label="${done ? 'إلغاء الإنجاز' : 'تحديد كمنجز'}">✓</button><div><p class="routine-name">${esc(item.name)}</p><span class="routine-time">${esc(item.time || tr('routine.anyTime', 'أي وقت'))} · ${detail}</span></div><button class="mini-btn" data-routine-action="edit" type="button" aria-label="تعديل الخطوة">⋯</button></article>`;
+      }
+      function renderRoutines() {
+        const items = todayRoutines();
+        $('#todayRoutine').innerHTML = items.length ? items.slice(0, 6).map((item) => routineMarkup(item)).join('') : `<div class="routine-empty">${tr('routine.empty', 'لم تضف خطوات بعد. ابدأ بخطوة واحدة تقدر تسويها اليوم.')}</div>`;
+        $('#routineBigList').innerHTML = items.length ? items.map((item) => routineMarkup(item, true)).join('') : `<div class="routine-empty">${tr('routine.emptyLong', 'روتينك ينتظرك. أضف أول خطوة مثل: مشي 20 دقيقة أو تمرين مقاومة.')}</div>`;
+        $('#routineCount').textContent = `${items.length} ${tr('routine.steps', 'خطوات')}`;
+        $('#checkList').innerHTML = items.length ? items.slice(0, 5).map((item) => { const done = Boolean(checkState()[item.id]); return `<label class="check-row ${done ? 'done' : ''}" data-routine-id="${esc(item.id)}"><input type="checkbox" data-routine-check="${esc(item.id)}" ${done ? 'checked' : ''}><span>${esc(item.name)}</span></label>`; }).join('') : `<div class="routine-empty">${tr('check.empty', 'أضف روتينك الأول حتى يظهر الفحص السريع.')}</div>`;
+        const done = routineDoneCount(); const total = state.routines.length;
+        $('#checkLabel').textContent = `${done} من ${total}`;
+        $('#checkPercent').textContent = `${routinePercent()}%`;
+        $('#checkBar').style.width = `${routinePercent()}%`;
+      }
+      function renderStats() {
+        const total = state.routines.length; const done = routineDoneCount();
+        $('#habitAverage').textContent = `${routinePercent()}%`;
+        $('#habitBest').textContent = state.streak || 0;
+        $('#habitTotal').textContent = total;
+        $('#habitUpdated').textContent = state.lastActive ? dateText(state.lastActive) : '—';
+      }
+      function renderWeightHistory() {
+        const box = $('#weightHistory');
+        if (!state.weights.length) { box.innerHTML = `<div class="routine-empty">${tr('weight.empty', 'لا توجد قراءات بعد. سجّل وزنك الأول وستظهر الرحلة هنا.')}</div>`; return; }
+        box.innerHTML = state.weights.slice(0, 10).map((entry) => `<div class="history-item"><i class="history-bar"></i><div><strong>${dateText(entry.at)}</strong><span>${esc(entry.note || tr('weight.noNote', 'قراءة محفوظة بدون ملاحظة'))} · ${timeText(entry.at)}</span></div><strong class="history-weight">${number(entry.value).toFixed(1)} kg</strong></div>`).join('');
+      }
+      function drawOneChart(canvas, large = false) {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect(); if (!rect.width) return;
+        const ratio = window.devicePixelRatio || 1; canvas.width = rect.width * ratio; canvas.height = rect.height * ratio;
+        const ctx = canvas.getContext('2d'); ctx.setTransform(ratio, 0, 0, ratio, 0, 0); const w = rect.width; const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+        const values = state.weights.slice().reverse().map((entry) => number(entry.value));
+        if (!values.length) return;
+        const min = Math.min(...values, number(state.profile.targetWeight)) - 1; const max = Math.max(...values, number(state.profile.startWeight)) + 1; const pad = large ? 26 : 20;
+        const x = (index) => values.length === 1 ? w / 2 : pad + (index / (values.length - 1)) * (w - pad * 2);
+        const y = (value) => h - pad - ((value - min) / Math.max(1, max - min)) * (h - pad * 2);
+        if (state.profile.targetWeight) { const targetY = y(number(state.profile.targetWeight)); ctx.strokeStyle = 'rgba(113,215,232,.32)'; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(pad,targetY); ctx.lineTo(w-pad,targetY); ctx.stroke(); ctx.setLineDash([]); }
+        const fill = ctx.createLinearGradient(0, 0, 0, h); fill.addColorStop(0, 'rgba(184,245,109,.26)'); fill.addColorStop(1, 'rgba(184,245,109,0)');
+        ctx.beginPath(); values.forEach((value, index) => { const px = x(index); const py = y(value); index ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.lineTo(x(values.length - 1), h); ctx.lineTo(x(0), h); ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+        const line = ctx.createLinearGradient(0, 0, w, 0); line.addColorStop(0, '#79d640'); line.addColorStop(1, '#71d7e8'); ctx.strokeStyle = line; ctx.lineWidth = large ? 3 : 2.5; ctx.lineJoin = 'round'; ctx.beginPath(); values.forEach((value, index) => { const px = x(index); const py = y(value); index ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke();
+        values.forEach((value, index) => { const px = x(index); const py = y(value); ctx.beginPath(); ctx.fillStyle = '#b8f56d'; ctx.arc(px, py, large ? 5 : 4, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.fillStyle = '#0b100a'; ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill(); });
+      }
+      function drawCharts() { drawOneChart($('#weightChart')); drawOneChart($('#weightChartLarge'), true); $('#chartEmpty').hidden = state.weights.length > 0; $('#chartEmptyLarge').hidden = state.weights.length > 0; const trend = state.weights.length > 1 ? number(state.weights[0].value) - number(state.weights[state.weights.length - 1].value) : 0; $('#progressTrend').textContent = state.weights.length > 1 ? (trend < 0 ? `نازل ${Math.abs(trend).toFixed(1)} kg` : trend > 0 ? `مرتفع ${trend.toFixed(1)} kg` : 'ثابت') : 'بانتظار البيانات'; }
+      function renderPhotos() {
+        const before = state.profile.startPhoto; const latest = state.photos[0];
+        $('#beforeFrame').innerHTML = before ? `<img src="${esc(before.data)}" alt="صورة البداية">` : `<div class="photo-placeholder"><b>○</b><span>صورة البداية</span><small>أول لقطة قبل الرحلة</small></div>`;
+        $('#latestFrame').innerHTML = latest ? `<img src="${esc(latest.data)}" alt="آخر صورة تقدم">` : `<div class="photo-placeholder"><b>↗</b><span>آخر صورة</span><small>أضف صورة لمقارنة رحلتك</small></div>`;
+        $('#beforeMeta').textContent = before ? `${dateText(before.at)} · ${before.weight ? `${number(before.weight).toFixed(1)} kg` : 'بداية الرحلة'}` : 'لم تضف صورة البداية بعد.';
+        $('#latestMeta').textContent = latest ? `${dateText(latest.at)} · ${latest.weight ? `${number(latest.weight).toFixed(1)} kg` : 'تحديث محفوظ'}` : 'لا توجد صورة حديثة.';
+        $('#viewBefore').disabled = !before; $('#viewLatest').disabled = !latest; $('#comparePhotos').disabled = !(before && latest); $('#photoCount').textContent = `${state.photos.length + (before ? 1 : 0)} صور`;
+        const all = [...(before ? [{ ...before, label: 'صورة البداية', start: true }] : []), ...state.photos];
+        $('#photoTimeline').innerHTML = all.length ? all.map((photo) => `<div class="timeline-photo"><img src="${esc(photo.data)}" alt="${esc(photo.label || 'صورة تقدم')}"><div><h3>${esc(photo.label || 'صورة تقدم')}</h3><p>${dateText(photo.at)}${photo.note ? ` · ${esc(photo.note)}` : ''}</p></div><strong>${photo.weight ? `${number(photo.weight).toFixed(1)} kg` : '—'}</strong></div>`).join('') : `<div class="routine-empty">${tr('photos.empty', 'أضف صورة البداية أو صورة تقدم، وستظهر قصتك هنا.')}</div>`;
+      }
+      function renderAll() { renderProfile(); renderGoal(); renderRoutines(); renderStats(); renderWeightHistory(); renderPhotos(); renderTools(); drawCharts(); updateToggles(); document.body.classList.toggle('reduced-motion', !state.settings.motion); }
+      function updateToggles() { $$('.toggle').forEach((button) => button.classList.toggle('on', Boolean(state.settings[button.dataset.setting]))); }
+      function compressImage(file) {
+        return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onerror = reject; reader.onload = () => { const image = new Image(); image.onerror = reject; image.onload = () => { const max = 900; const scale = Math.min(1, max / Math.max(image.width, image.height)); const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(image.width * scale)); canvas.height = Math.max(1, Math.round(image.height * scale)); const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0, canvas.width, canvas.height); resolve(canvas.toDataURL('image/jpeg', .74)); }; image.src = reader.result; }; reader.readAsDataURL(file); });
+      }
+      async function handlePhotoFile(file, previewSelector) { if (!file) return; if (!file.type.startsWith('image/')) { showToast(tr('photo.invalid', 'اختر ملف صورة فقط.')); return; } try { pendingPhoto = await compressImage(file); const drop = $(previewSelector); drop.innerHTML = `<img src="${esc(pendingPhoto)}" alt="معاينة الصورة"><input class="photo-file" id="${previewSelector === '#onboardDrop' ? 'onboardPhoto' : 'photoFile'}" type="file" accept="image/*" capture="environment" aria-label="اختيار صورة">`; $(previewSelector + ' input').addEventListener('change', (event) => handlePhotoFile(event.target.files[0], previewSelector)); } catch { showToast(tr('photo.error', 'تعذر تجهيز الصورة. جرّب صورة أخرى.')); } }
+      function openWeightModal() { $('#weightForm').reset(); $('#weightValue').value = latestWeight() || ''; openModal('weightModal'); }
+      function saveWeight(event) { event.preventDefault(); const value = number($('#weightValue').value); if (value < 20 || value > 400) return showToast(tr('weight.invalid', 'اكتب وزنًا بين 20 و400 كجم.')); const entry = { id: id(), value, note: $('#weightNote').value.trim(), at: iso() }; state.weights.unshift(entry); activity('weight', tr('activity.weight', 'تسجيل وزن'), `${value.toFixed(1)} kg`); saveState(); renderAll(); closeModal('weightModal'); playSound('success'); showToast(tr('weight.saved', 'تم حفظ قراءة وزنك. استمر بهدوء.')); if (progressPercent() >= 100) { playSound('complete'); showToast(tr('goal.reached', 'وصلت للهدف! لا تنسَ توثيق اللحظة بصورة جديدة.')); } }
+      function openPhotoModal() { pendingPhoto = null; $('#photoForm').reset(); $('#photoDrop').innerHTML = `<div class="photo-drop-content"><b>＋</b><span>التقط صورة أو اختر من جهازك</span><small>نضغط الصورة لتبقى خفيفة وآمنة</small></div><input class="photo-file" id="photoFile" type="file" accept="image/*" capture="environment" aria-label="اختيار صورة تقدم">`; $('#photoFile').addEventListener('change', (event) => handlePhotoFile(event.target.files[0], '#photoDrop')); openModal('photoModal'); }
+      function savePhoto(event) { event.preventDefault(); if (!pendingPhoto) return showToast(tr('photo.required', 'اختر صورة أولًا.')); const photo = { id: id(), data: pendingPhoto, weight: number($('#photoWeight').value) || latestWeight() || 0, label: $('#photoLabel').value.trim() || tr('photo.defaultLabel', 'صورة تقدم'), note: $('#photoNote').value.trim(), at: iso() }; state.photos.unshift(photo); activity('photo', tr('activity.photo', 'صورة تقدم محفوظة'), photo.label); saveState(); renderAll(); closeModal('photoModal'); playSound('success'); showToast(tr('photo.saved', 'انحفظت الصورة في رحلتك.')); pendingPhoto = null; }
+      function createDefaultRoutines() { return [{ id: id(), name: 'كوب ماء بعد الاستيقاظ', time: '07:00', category: 'morning', detail: 'ابدأ يومك بالترطيب.', createdAt: iso() }, { id: id(), name: 'تمرينك الأساسي', time: '18:00', category: 'training', detail: 'حتى لو كانت جلسة قصيرة.', createdAt: iso() }, { id: id(), name: 'نوم في وقت مناسب', time: '23:00', category: 'recovery', detail: 'التعافي جزء من الخطة.', createdAt: iso() }]; }
+      async function finishOnboarding(event) { event.preventDefault(); const weight = number($('#onboardWeight').value); const target = number($('#onboardTarget').value); if (weight < 20 || target < 20) return showToast(tr('onboard.invalid', 'تأكد من إدخال أوزان صحيحة.')); state.profile = { setup: true, name: $('#onboardName').value.trim() || 'صاحب الروتين', startWeight: weight, targetWeight: target, direction: selectedDirection, goal: $('#onboardGoal').value.trim() || (selectedDirection === 'down' ? 'أنزل وأقوى' : 'أزيد وأقوى'), targetDate: $('#onboardDate').value, startPhoto: pendingPhoto ? { id: id(), data: pendingPhoto, weight, label: 'صورة البداية', note: '', at: iso() } : null, height: number($('#onboardHeight').value), age: number($('#onboardAge').value), sex: $('#onboardSex').value, activityLevel: number($('#onboardActivity').value) || 1.55 }; state.weights = [{ id: id(), value: weight, note: 'نقطة البداية', at: iso() }]; state.routines = createDefaultRoutines(); state.reminders = createDefaultReminders(); activity('setup', tr('activity.setup', 'اكتملت البداية'), tr('activity.first', 'تم تجهيز هدفك وروتينك الأول.')); addVisit(); await saveState(); $('#onboardingModal').hidden = true; document.body.style.overflow = ''; renderAll(); playSound('complete'); showToast(tr('onboard.done', 'أهلًا بك. روتينك جاهز للخطوة الأولى.')); pendingPhoto = null; }
+      function openRoutineModal(item = null) { editingRoutineId = item?.id || null; $('#routineForm').reset(); if (item) { $('#routineName').value = item.name; $('#routineTime').value = item.time || ''; $('#routineCategory').value = item.category || 'other'; $('#routineDetail').value = item.detail || ''; } openModal('routineModal'); }
+      function saveRoutine(event) { event.preventDefault(); const item = { id: editingRoutineId || id(), name: $('#routineName').value.trim(), time: $('#routineTime').value, category: $('#routineCategory').value, detail: $('#routineDetail').value.trim(), createdAt: iso() }; if (!item.name) return; if (editingRoutineId) { const index = state.routines.findIndex((entry) => entry.id === editingRoutineId); if (index >= 0) state.routines[index] = { ...state.routines[index], ...item }; activity('routine', tr('activity.routineEdited', 'تم تعديل خطوة'), item.name); } else { state.routines.push(item); activity('routine', tr('activity.routineAdded', 'أضيفت خطوة'), item.name); } saveState(); renderAll(); closeModal('routineModal'); playSound('success'); showToast(tr('routine.saved', 'تم حفظ خطوة روتينك.')); editingRoutineId = null; }
+      function toggleRoutine(routineId) { if (!state.checks[checkKey()]) state.checks[checkKey()] = {}; state.checks[checkKey()][routineId] = !state.checks[checkKey()][routineId]; if (state.checks[checkKey()][routineId]) { activity('check', tr('activity.check', 'أنجزت خطوة'), state.routines.find((item) => item.id === routineId)?.name || ''); playSound('success'); } if (state.challenge.active && routinePercent() === 100 && !state.challenge.completedDays.includes(today())) { state.challenge.completedDays.push(today()); activity('challenge', tr('activity.challengeDay', 'أنجزت يومًا من التحدي'), state.challenge.name); playSound(state.challenge.completedDays.length >= Number(state.challenge.duration) ? 'complete' : 'success'); } saveState(); renderAll(); }
+      function routineAction(event) { const button = event.target.closest('[data-routine-action]'); if (!button) return; const item = state.routines.find((entry) => entry.id === button.closest('[data-routine-id]')?.dataset.routineId); if (!item) return; if (button.dataset.routineAction === 'toggle') toggleRoutine(item.id); if (button.dataset.routineAction === 'edit') openRoutineModal(item); }
+      function openImage(image, caption) { if (!image) return; $('#compareStage').hidden = true; $('#lightboxImage').hidden = false; $('#lightboxImage').src = image.data; $('#lightboxCaption').textContent = `${caption || image.label || ''}${image.weight ? ` · ${number(image.weight).toFixed(1)} kg` : ''}`; openModal('lightbox'); }
+      function openCompare() { const before = state.profile.startPhoto; const latest = state.photos[0]; if (!before || !latest) return; $('#lightboxImage').hidden = true; $('#compareStage').hidden = false; $('#compareBefore').src = before.data; $('#compareLatest').src = latest.data; $('#lightboxCaption').textContent = tr('photos.compareCaption', 'البداية وآخر تحديث — الفرق يظهر مع الوقت.'); openModal('lightbox'); }
+      function saveSettings() { const name = $('#settingsName').value.trim(); const target = number($('#settingsTarget').value); const height = number($('#settingsHeight').value); const age = number($('#settingsAge').value); if (!name || target < 20 || (height && (height < 100 || height > 240)) || (age && (age < 13 || age > 100))) { playSound('error'); return showToast(tr('settings.invalid', 'تأكد من الاسم والوزن والبيانات الإضافية.')); } state.profile.name = name; state.profile.targetWeight = target; state.profile.direction = $('#settingsDirection').value; state.profile.height = height; state.profile.age = age; state.profile.sex = $('#settingsSex').value; state.profile.activityLevel = number($('#settingsActivity').value) || 1.55; activity('settings', tr('activity.settings', 'تحديث الهدف'), `${target.toFixed(1)} kg`); saveState(); renderAll(); playSound('success'); showToast(tr('settings.saved', 'تم حفظ إعدادات هدفك.')); }
+      function startChallenge(event) { event.preventDefault(); const duration = number($('#challengeDuration').value) || 30; const name = $('#challengeName').value.trim() || tr('challenge.defaultName', `تحدي ${duration} يوم`); state.challenge = { active: true, name, duration, startDate: today(), completedDays: [] }; activity('challenge', tr('activity.challengeStarted', 'بدأت تحديًا جديدًا'), name); saveState(); renderAll(); playSound('success'); showToast(tr('challenge.started', 'بدأ التحدي. خلّ أول يوم بسيطًا وقابلًا للإنجاز.')); }
+      function resetChallenge() { if (!state.challenge.active) return; state.challenge = { ...defaultState.challenge }; activity('challenge', tr('activity.challengeReset', 'أعيد ضبط التحدي')); saveState(); renderAll(); playSound('click'); showToast(tr('challenge.reset', 'تمت إعادة ضبط التحدي.')); }
+      function addReminder(event) { event.preventDefault(); const name = $('#reminderName').value.trim(); const time = $('#reminderTime').value; if (!name || !time) return; state.reminders.push({ id: id(), name, time, enabled: true }); activity('reminder', tr('activity.reminderAdded', 'أضيف تذكير'), name); saveState(); renderAll(); $('#reminderForm').reset(); playSound('success'); showToast(tr('reminder.saved', 'تم حفظ التذكير.')); try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch { /* optional permission */ } }
+      function reminderAction(event) { const button = event.target.closest('[data-reminder-action="delete"]'); if (!button) return; const row = button.closest('[data-reminder-id]'); state.reminders = state.reminders.filter((item) => item.id !== row?.dataset.reminderId); saveState(); renderAll(); playSound('click'); showToast(tr('reminder.deleted', 'تم حذف التذكير.')); }
+      function exportData() { const payload = JSON.stringify({ app: 'FastRoutine', exportedAt: iso(), state: { ...state, profile: { ...state.profile } } }, null, 2); const blob = new Blob([payload], { type: 'application/json' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `fastroutine-${today()}.json`; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(link.href), 400); showToast(tr('exported', 'تم تصدير نسخة من بياناتك.')); }
+      async function resetData() { if (!confirm(tr('reset.confirm', 'سيتم حذف هدفك وروتينك وصورك من هذه المساحة. هل أنت متأكد؟'))) return; state = structuredClone(defaultState); pendingPhoto = null; await saveState(); renderAll(); $('#onboardingModal').hidden = false; document.body.style.overflow = 'hidden'; showToast(tr('reset.done', 'بدأت مساحة جديدة.')); }
+      function bind() {
+        $$('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
+        $('#openSettings').addEventListener('click', () => setView('settings'));
+        $('#challengeForm').addEventListener('submit', startChallenge); $('#resetChallenge').addEventListener('click', resetChallenge); $('#reminderForm').addEventListener('submit', addReminder); $('#reminderList').addEventListener('click', reminderAction);
+        $('#quickWeight').addEventListener('click', openWeightModal); $('#addWeight').addEventListener('click', openWeightModal); $('#addWeightProgress').addEventListener('click', openWeightModal);
+        $('#seeProgress').addEventListener('click', () => setView('progress'));
+        $('#quickRoutineForm').addEventListener('submit', (event) => { event.preventDefault(); const value = $('#quickRoutineInput').value.trim(); if (!value) return; state.routines.push({ id: id(), name: value, time: '', category: 'other', detail: '', createdAt: iso() }); activity('routine', tr('activity.routineAdded', 'أضيفت خطوة'), value); saveState(); renderAll(); $('#quickRoutineInput').value = ''; playSound('success'); showToast(tr('routine.saved', 'تم حفظ خطوة روتينك.')); });
+        $('#openRoutine').addEventListener('click', () => openRoutineModal()); $('#addRoutineBig').addEventListener('click', () => openRoutineModal());
+        $('#todayRoutine').addEventListener('click', routineAction); $('#routineBigList').addEventListener('click', routineAction);
+        $('#checkList').addEventListener('change', (event) => { if (event.target.matches('[data-routine-check]')) toggleRoutine(event.target.dataset.routineCheck); });
+        $('#weightForm').addEventListener('submit', saveWeight); $('#onboardingForm').addEventListener('submit', finishOnboarding); $('#routineForm').addEventListener('submit', saveRoutine); $('#photoForm').addEventListener('submit', savePhoto);
+        $('#onboardPhoto').addEventListener('change', (event) => handlePhotoFile(event.target.files[0], '#onboardDrop'));
+        $('#addProgressPhoto').addEventListener('click', openPhotoModal); $('#addPhotoBig').addEventListener('click', openPhotoModal); $('#replaceLatest').addEventListener('click', openPhotoModal); $('#replaceBefore').addEventListener('click', () => { openPhotoModal(); });
+        $('#viewBefore').addEventListener('click', () => openImage(state.profile.startPhoto, 'صورة البداية')); $('#viewLatest').addEventListener('click', () => openImage(state.photos[0], 'آخر صورة')); $('#comparePhotos').addEventListener('click', openCompare);
+        $$('.choice').forEach((choice) => choice.addEventListener('click', () => { selectedDirection = choice.dataset.direction; $$('.choice').forEach((item) => item.classList.toggle('active', item === choice)); }));
+        $('#settingsDirection').addEventListener('change', (event) => { state.profile.direction = event.target.value; }); $('#settingsTarget').value = state.profile.targetWeight || ''; $('#saveSettings').addEventListener('click', saveSettings);
+        $$('.toggle').forEach((button) => button.addEventListener('click', () => { const key = button.dataset.setting; state.settings[key] = !state.settings[key]; updateToggles(); saveState(); if (key === 'motion') document.body.classList.toggle('reduced-motion', !state.settings.motion); if (key === 'sound' && state.settings.sound) playSound('success'); }));
+        $('#exportData').addEventListener('click', exportData); $('#resetData').addEventListener('click', resetData);
+        $$('[data-close]').forEach((button) => button.addEventListener('click', () => closeModal(button.dataset.close)));
+        $$('.modal-backdrop').forEach((modal) => modal.addEventListener('click', (event) => { if (event.target === modal && modal.id !== 'onboardingModal') closeModal(modal.id); }));
+        window.addEventListener('resize', drawCharts);
+        document.addEventListener('click', (event) => { if (event.target.closest('button')) playSound('click'); }, true);
+        document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeAll(); if (event.target.matches('input,textarea,select')) return; if (event.key.toLowerCase() === 'w') openWeightModal(); if (event.key.toLowerCase() === 'r') openRoutineModal(); });
+      }
+      async function initialize() {
+        const saved = await loadState(); merge(saved); addVisit(); bind(); if (!state.profile.setup) { $('#onboardingModal').hidden = false; document.body.style.overflow = 'hidden'; } else { $('#onboardingModal').hidden = true; document.body.style.overflow = ''; }
+        $('#settingsDirection').value = state.profile.direction; $('#settingsTarget').value = state.profile.targetWeight || ''; renderAll(); await saveState(); clearInterval(reminderTimer); reminderTimer = setInterval(checkReminders, 30000); checkReminders(); setTimeout(() => $('#loading').classList.add('done'), 260);
+      }
+      initialize();
+    })();
+  </script>
+</body>
+</html>
